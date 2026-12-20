@@ -19,6 +19,6 @@ export default function Topbar({phone,open,action,rail,path,trigger}){
   <span className="as1-mobile-brand">NexusCore</span><span className="grow"/><span className="local max-w-40" title="Active local vault"><i className="shrink-0"/><span className="truncate">{busy?'Saving…':name}</span></span>
   {['help','notes'].map(kind=><Instrument key={kind} kind={kind} count={count} open={menu?.kind===kind} onToggle={e=>toggle(e,kind)}/>)}
   <button className="plate avatar" aria-label="Account" aria-expanded={menu?.kind==='account'} onClick={e=>phone?open():toggle(e,'account')}><UserRound size={17}/></button>
-  <button className="as1-share" aria-label="New memory" onClick={()=>action('create')}><span>New memory</span><span><i><ArrowUpRight size={16}/><ArrowUpRight size={16}/></i></span></button>
+  <button className={path==='/'?'as1-share overview-header-create':'as1-share'} aria-label="New memory" onClick={()=>action('create')}><span>New memory</span><span><i><ArrowUpRight size={16}/><ArrowUpRight size={16}/></i></span></button>
  </header>{menu&&<TopMenu menu={menu} close={()=>setMenu(null)} action={action}/>}</>;
 }

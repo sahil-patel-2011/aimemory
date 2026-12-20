@@ -1,6 +1,9 @@
-.overview-kicker{display:none}
+.overview-kicker,.overview-create{display:none}
 
 @container as1-root (width < 720px){
+ .as1-header .overview-header-create{display:none}
+ .overview-create{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;width:100%;border-radius:9px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-size:14px;font-weight:650}
+ .overview-create:hover{background:hsl(var(--primary)/.9)}
  .as1-shell{
   --font-body:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --font-heading:var(--font-body);
