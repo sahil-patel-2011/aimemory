@@ -1,18 +1,38 @@
 const centers=[[.48,.47],[.207,.31],[.73,.255],[.816,.68],[.352,.8],[.54,.125]];
 export const wikilinks=body=>[...body.matchAll(/\[\[([^\]|#]+)(?:[^\]]*)\]\]/g)].map(m=>m[1].trim().replace(/\.md$/i,''));
-export function graph(notes){
- const lookup=new Map(), byId=new Map(), edges=[], seen=new Set();
+export function graph(notes,scope){
+ const itemIds=new Map(),paths=new Map(),titles=new Map(),pairs=new Map();
+ const all=notes.map((n,i)=>({...n,i,degree:0}));
+ for(const p of all){
+  itemIds.set(p.id,p);
+  if(p.kind&&p.kind!=='Project')continue;
+  paths.set(p.id.replace(/\.md$/i,'').toLowerCase(),p);
+  for(const key of new Set([p.title.toLowerCase(),p.id.split('/').pop().replace(/\.md$/i,'').toLowerCase()])){
+   titles.set(key,titles.has(key)?null:p);
+  }
+ }
+ function connect(a,b,relation){
+  if(!b||a===b||(scope&&!scope.has(a.id)&&!scope.has(b.id)))return;
+  const key=a.i<b.i?`${a.i}:${b.i}`:`${b.i}:${a.i}`;
+  if(!pairs.has(key))pairs.set(key,[a,b,new Set()]);
+  pairs.get(key)[2].add(relation);
+ }
+ for(const p of all){
+  const folder=p.id.split('/').slice(0,-1).join('/').toLowerCase();
+  for(const name of wikilinks(p.body)){
+   const key=name.toLowerCase();
+   connect(p,paths.get(key)||(folder&&paths.get(`${folder}/${key}`))||titles.get(key),'Note link');
+  }
+  for(const id of p.refs||[]){
+   const target=itemIds.get(id);
+   connect(p,target,p.kind==='Project'?(target?.kind==='Project'?'Project connection':'Project membership'):'Source connection');
+  }
+ }
+ const edges=[...pairs.values()],visible=scope?new Set(scope):null;
+ for(const [a,b] of edges){a.degree++;b.degree++;visible?.add(a.id);visible?.add(b.id);}
+ const points=visible?all.filter(p=>visible.has(p.id)):all;
  const groups=Array.from({length:6},()=>[]);
- const points=notes.map((n,i)=>{
-  byId.set(n.id,i);
-  if(!n.kind){lookup.set(n.id.replace(/\.md$/i,'').toLowerCase(),i);lookup.set(n.title.toLowerCase(),i);}
-  const p={...n,i,degree:0};groups[n.group].push(p);return p;
- });
- points.forEach(p=>[...wikilinks(p.body).map(name=>lookup.get(name.toLowerCase())),...(p.refs||[]).map(id=>byId.get(id))].forEach(i=>{
-  if(i==null||i===p.i)return;
-  const key=[i,p.i].sort().join(':');if(seen.has(key))return;seen.add(key);
-  edges.push([p,points[i]]);p.degree++;points[i].degree++;
- }));
+ for(const p of points)(groups[p.group]||groups[0]).push(p);
  const populated=groups.filter(g=>g.length);
  populated.forEach((group,k)=>{
   const [cx,cy]=populated.length===1?[.5,.48]:populated.length===2?[.275+k*.45,.5]:centers[k];

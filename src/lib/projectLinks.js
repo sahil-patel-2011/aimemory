@@ -23,7 +23,7 @@ export function projectGraph(notes,projects,data,full){
  }
  for(const project of projects){
   const {note}=project;const refs=project.members.filter(n=>ids.has(n.id)).map(n=>n.id);
-  nodes.push({...note,body:'',title:project.name,kind:'Project',route:projectRoute(project),refs});
+  nodes.push({...note,title:project.name,kind:'Project',route:projectRoute(project),refs});
   for(const ref of project.links){
    const other=projects.find(p=>'project:'+p.key===ref.key);
    if(other)refs.push(other.note.id);
