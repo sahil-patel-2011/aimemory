@@ -1,0 +1,37 @@
+.overview-kicker{display:none}
+
+@container as1-root (width < 720px){
+ .as1-shell{
+  --font-body:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-heading:var(--font-body);
+  --font-display:var(--font-body);
+  font-family:var(--font-body);
+  letter-spacing:0;
+ }
+ .overview-page .overview-head{display:grid;gap:15px;margin-bottom:18px}
+ .overview-page .overview-kicker{display:block;color:hsl(var(--muted-foreground));font-size:10px;font-weight:650;line-height:1.5;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+ .overview-page .overview-title{justify-content:space-between;min-width:0}
+ .overview-page h1{font-family:var(--font-display);font-size:clamp(29px,8.2cqi,36px);line-height:1.09;letter-spacing:-.048em;font-weight:670}
+ .overview-page .overview-vault{min-width:0;max-width:54%;align-self:end}
+ .overview-vault>.quiet{width:100%;min-height:34px;padding:0 9px;border:1px solid hsl(var(--border));border-radius:8px;background:hsl(var(--card));font-size:12px}
+ .overview-page .overview-actions{column-gap:14px;row-gap:6px;min-width:0}
+ .overview-actions>.quiet{min-height:32px;padding-inline:3px;font-size:12px}
+ .overview-actions>.quiet svg{color:hsl(var(--primary))}
+ .overview-actions>:last-child{margin-inline-start:auto}
+ .overview-content{display:grid;gap:14px;align-items:start}
+ .overview-content>.home-grid{gap:14px;margin-bottom:0}
+ .overview-content>.home-grid>.panel:first-child{height:clamp(236px,36dvh,300px)}
+ .overview-content>.home-grid>.panel:last-child{height:auto}
+ .overview-recent,.overview-activity{min-width:0}
+ .as1-section .overview-page .panel-head{padding:15px 14px 11px}
+ .overview-page .panel-head h2{font-size:15px;letter-spacing:-.018em;gap:7px}
+ .overview-page .panel-head h2 svg{width:16px;height:16px;color:hsl(var(--primary)/.85)}
+ .overview-page .panel-head .quiet{font-size:12px}
+ .overview-page .panel{border-radius:12px}
+ .overview-page .map-field{background:radial-gradient(ellipse at 48% 45%,hsl(var(--primary)/.065),transparent 68%),radial-gradient(hsl(var(--muted-foreground)/.13) .75px,transparent 1px) 0 0/19px 19px}
+ .overview-page .memory-row{padding-inline:14px;min-height:49px}
+ .overview-page .memory-row>a:first-child{gap:8px}
+ .overview-page .provider-rows{padding-inline:14px}
+ .overview-page .provider-row{min-height:45px;gap:9px}
+ .overview-page .overview-activity>section{margin-top:0}
+}
