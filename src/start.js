@@ -5,6 +5,7 @@ import { errorCaptureFunctionMiddleware, errorCaptureRequestMiddleware } from "@
 // Every server function and server route gets `context.getBase44()`, acting as the visitor.
 // Error capture goes first, so it sees what the other middlewares and the handlers throw.
 export const startInstance = createStart(() => ({
+  defaultSsr: false,
   requestMiddleware: [errorCaptureRequestMiddleware, base44RequestMiddleware],
   functionMiddleware: [errorCaptureFunctionMiddleware, authMiddleware],
 }));

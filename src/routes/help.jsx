@@ -1,0 +1,18 @@
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {ArrowRight} from 'lucide-react';
+import CodeBlock from '@/components/CodeBlock';
+import {guide} from '@/lib/guide';
+import {saveFile} from '@/lib/vault';
+export const Route=createFileRoute('/help')({head:()=>({meta:[{title:'Help & Docs · NexusCore'}]}),component:Help});
+function Help(){return <div className="max-w-4xl"><div className="page-head"><h1>Help & Docs</h1><Link className="quiet" to="/shortcuts">Keyboard shortcuts <ArrowRight size={14}/></Link></div>
+ <div className="panel divide-y divide-border [&>section]:p-6 [&>section]:grid [&>section]:gap-3">
+ <section><h2>Take NexusCore to your laptop</h2><p className="sub">Export the project as a ZIP or clone your synced repository. In the project folder, use Node 22.12+ and Python 3.11–3.13. The first installation needs internet. The launcher builds just the local UI without Base44 services.</p>
+ <CodeBlock text={'npm ci\nnode src/local/setup.js\nnode src/local/run.js'}/><p className="sub">Open the printed address in Chrome or Edge. Use the same browser profile each time. The browser preview has separate storage: copy any preview notes into a folder before switching. Never put your vault in the source repository.</p></section>
+ <section><h2>One folder, many desktop apps</h2><p className="sub">1. In <Link to="/settings" className="text-primary">Settings</Link>, open a dedicated Markdown folder or a copy of an Obsidian vault. Use [[Note title]] for links and #tags for topics.</p>
+ <p className="sub">2. In <Link className="text-primary" to="/connectors">Connectors</Link>, add the same folder by absolute path. The browser can’t reveal that path. Keep it read-only at first. Follow <Link className="text-primary" to="/mcp">MCP setup</Link> to save one configuration and register each compatible client.</p>
+ <p className="sub">3. Create a checkpoint in <Link className="text-primary" to="/providers">AI providers</Link>. When switching accounts, sign in through the other desktop app and ask it to read Handoff.md. Private chat history and hidden model state are not copied automatically.</p></section>
+ <section><h2>Architecture & handoff</h2><p className="sub">Plain Markdown is the durable record. Search and links rebuild from your files. FastMCP starts the enabled sources over local standard input/output. There’s no public endpoint or automatic cloud sync. The design document includes a separate, optional Supabase plan and a production checklist.</p>
+ <div><button className="control" onClick={()=>saveFile('NexusCore-architecture.md',guide)}>Download architecture for Claude Code or Codex</button></div>
+ <p className="sub">Optional: install Emil Kowalski’s skills in the exported project. Review the repository and choose your coding agents in the installer.</p><CodeBlock text="npx skills@latest add emilkowalski/skills"/></section>
+ <section><h2>Privacy and limits</h2><p className="sub">Only use non-sensitive examples in the hosted preview. For fully local inference use LM Studio with a downloaded tool-capable model. Cloud-backed desktop clients can transmit your prompt and retrieved data; MCP is a transport, not a privacy barrier.</p><p className="sub">The UI opens UTF-8 .md files up to 2 MB each, 5,000 files and 64 MB total per folder. Dot folders and node_modules are skipped by the UI, not necessarily by other clients. Keep private notes out of shared folders.</p></section>
+ </div></div>}

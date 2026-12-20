@@ -1,92 +1,60 @@
+@import './components/frame/frame.css';
+@import './components/frame/interaction.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --font-heading: ui-sans-serif, system-ui, sans-serif;
-    --font-body: ui-sans-serif, system-ui, sans-serif;
-    --font-display: ui-sans-serif, system-ui, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+ :root,.dark {
+  color-scheme: dark;
+  --background:240 7% 6%;--foreground:240 10% 96%;--card:240 6% 9%;--card-foreground:var(--foreground);
+  --popover:240 5% 14%;--popover-foreground:var(--foreground);--primary:255 100% 79%;--primary-foreground:255 42% 11%;
+  --muted:240 5% 14%;--muted-foreground:240 5% 67%;--secondary:240 5% 17%;--secondary-foreground:var(--foreground);
+  --accent:240 5% 18%;--accent-foreground:var(--foreground);--input:240 5% 23%;--destructive:0 90% 73%;--destructive-foreground:var(--background);
+  --border:240 5% 18%;--ring:255 94% 75%;--radius:0.7rem;
+  --chart-1:257 100% 75%;--chart-2:164 66% 63%;--chart-3:24 98% 70%;--chart-4:210 100% 72%;--chart-5:325 82% 74%;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --font-heading:var(--font-body);--font-display:var(--font-body);--font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+ }
+ * {@apply border-border;scrollbar-color:hsl(var(--input)) transparent;scrollbar-width:thin}
+ body {@apply bg-background text-foreground font-body; -webkit-font-smoothing:antialiased;font-size:14px;letter-spacing:-.015em}
+ svg.lucide {stroke-width:1.65;flex-shrink:0}
+ h1,h2,h3 {@apply font-heading font-semibold;letter-spacing:-.032em;line-height:1.25}
+ h1 {font-size:clamp(26px,2.4vw,34px)} h2 {font-size:17px;letter-spacing:-.02em} h3{font-size:15px}
+ button,a,input,select,textarea {touch-action:manipulation}
+ :focus-visible {outline:2px solid hsl(var(--primary));outline-offset:2px}
+ button:disabled {opacity:.48;cursor:not-allowed}
+ input,textarea,select {font:inherit;color:inherit;min-width:0;accent-color:hsl(var(--primary))}
+ button,a { -webkit-tap-highlight-color:transparent }
+ ::selection{background:hsl(var(--primary)/.26)}
 }
-
-
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-
-  body {
-    @apply bg-background text-foreground font-body;
-  }
+@layer components {
+ .page-head {@apply flex flex-wrap items-center justify-between gap-3 mb-6}
+ .panel {@apply rounded-xl bg-card border overflow-hidden min-w-0}
+ .panel-head {@apply flex items-center justify-between gap-3 px-5 pt-5 pb-4}
+ .panel-head h2 {@apply flex items-center gap-2.5}
+ .panel-head h2 svg {@apply text-muted-foreground}
+ .sub {@apply text-[13px] text-muted-foreground leading-relaxed}
+ .control,.quiet,.iconbtn {@apply inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors text-[13px] min-h-9 px-3;transition:color .15s ease, background-color .15s ease,border-color .15s ease,transform .14s cubic-bezier(.23,1,.32,1)}
+ .control {@apply border bg-card text-foreground/90 hover:bg-muted hover:border-input}
+ .quiet,.iconbtn {@apply text-muted-foreground hover:text-foreground}
+ .quiet {padding:0;min-height:24px}.iconbtn {@apply px-0 w-8 min-h-8 hover:bg-muted}
+ .quiet:active,.control:active,.iconbtn:active,.as1-share:active {transform:scale(.97)}
+ .field {@apply w-full rounded-lg px-3 py-2.5 bg-background border border-input text-sm placeholder:text-muted-foreground/75}
+ .label {@apply grid gap-2 text-[13px] font-medium}
+ .home-grid {display:grid;grid-template-columns:minmax(0,1.74fr) minmax(295px,1fr);gap:20px;margin-bottom:20px}
+ .home-grid>.panel {height:clamp(336px,41vh,405px)}
+ .provider-rows {@apply grid flex-1 px-5 pb-2;grid-template-rows:repeat(5,minmax(0,1fr))}
+ .provider-row {@apply flex gap-3.5 items-center border-t text-sm font-medium hover:text-primary transition-colors}
+ .provider-row:first-child {border-top:0}
+ .memory-row {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(110px,.8fr) minmax(116px,.82fr) minmax(88px,.54fr) 28px;align-items:center;gap:12px;min-height:56px;border-top:1px solid hsl(var(--border)/.82);padding-inline:20px}
+ .memory-row:hover {background-color:hsl(var(--foreground)/.023)}
+ .mem-source{display:flex}
+ .tag {display:inline-flex;align-items:center;gap:5px;max-width:100%;font-size:12px;padding:3px 8px;border-radius:6px;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .map-field {background:radial-gradient(ellipse at 48% 44%,hsl(var(--chart-1)/.055),transparent 68%),radial-gradient(hsl(var(--muted-foreground)/.16) .75px,transparent .9px) 0 0/18px 18px;position:relative;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
+ .graph-text {fill:hsl(var(--foreground));stroke:hsl(var(--card));stroke-width:4px;paint-order:stroke;stroke-linejoin:round;font-weight:500;pointer-events:none}
+ .empty {@apply text-center text-muted-foreground py-12 px-6 text-sm}
+ @container page (width < 790px) {.home-grid{grid-template-columns:minmax(0,1fr)}.home-grid>.panel:last-child{height:320px}.memory-row{grid-template-columns:minmax(0,1fr) 104px 95px 26px}.mem-source{display:none}}
+ @container page (width < 540px) {.memory-row{padding:0 15px;grid-template-columns:minmax(0,1fr) 74px 24px;gap:6px;font-size:13px}.mem-tag,.mem-source{display:none}.panel-head{padding-inline:15px}.home-grid{gap:16px;margin-bottom:16px}.page-head{margin-bottom:18px}}
 }
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}}

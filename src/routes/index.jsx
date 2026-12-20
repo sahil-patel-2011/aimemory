@@ -1,27 +1,21 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute,useNavigate } from '@tanstack/react-router';
+import { useMemo } from 'react';
+import MemoryMap from '@/components/MemoryMap';
+import MemoryList from '@/components/MemoryList';
+import ProviderList from '@/components/ProviderList';
+import ActivityList from '@/components/ActivityList';
+import RangePicker from '@/components/RangePicker';
+import VaultPicker from '@/components/VaultPicker';
+import { noteRoute,useHub } from '@/lib/context';
 
-export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Base44 App" }] }),
-  component: HomePage,
-});
-
-function HomePage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6">
-      <div className="flex max-w-sm flex-col items-center text-center">
-        <div aria-hidden="true" className="mb-8 w-40 space-y-2.5 rounded-xl border bg-card p-4 shadow-sm">
-          <div className="h-2 w-12 rounded-full bg-foreground/80" />
-          <div className="h-2 w-full rounded-full bg-muted" />
-          <div className="h-2 w-3/4 rounded-full bg-muted" />
-          <div className="grid grid-cols-3 gap-2 pt-1.5">
-            <div className="h-8 rounded-md bg-muted" />
-            <div className="h-8 rounded-md bg-muted" />
-            <div className="h-8 rounded-md bg-muted" />
-          </div>
-        </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Your app will appear here</h1>
-        <p className="mt-2 text-balance text-sm text-muted-foreground">Describe what you want to build, and this page becomes it.</p>
-      </div>
-    </main>
-  );
+export const Route=createFileRoute('/')({head:()=>({meta:[{title:'Overview · NexusCore'}]}),component:Overview});
+function Overview(){
+ const {notes,data,now}=useHub(),navigate=useNavigate();
+ const items=useMemo(()=>notes.filter(n=>!data.range||now-n.time<=data.range*864e5),[notes,data.range,now]);
+ return <>
+  <div className="page-head"><div className="flex items-center gap-4"><h1>Overview</h1><VaultPicker/></div><RangePicker/></div>
+  <div className="home-grid"><MemoryMap notes={items} onOpen={n=>navigate(noteRoute(n))}/><ProviderList/></div>
+  <MemoryList items={items} short empty={notes.length?'No memories in this period. Try a longer range.':'Use New memory to write your first Markdown note.'}/>
+  <ActivityList short/>
+ </>;
 }
