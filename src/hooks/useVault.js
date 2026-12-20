@@ -17,7 +17,8 @@ export default function useVault({data,commit,files,busy}){
    return commit(async(d,prior)=>{
     if(refresh&&(d.folder!==folder||d.mode!=='disk'))return {patch:{}};
     const {notes:items,skipped}=await readFolder(folder);if(skipped)toast.warning(`${skipped} files over 2 MB skipped.`);
-    const differs=prior.length!==items.length||items.some((n,i)=>n.time!==prior[i]?.time||n.id!==prior[i]?.id);
+    const differs=prior.length!==items.length||items.some((n,i)=>n.time!==prior[i]?.time||n.id!==prior[i]?.id||n.raw!==prior[i]?.raw);
+    if(refresh&&!differs)return null;
     return {patch:{mode:'disk',folder},notes:items,event:refresh?(differs?'Refreshed changes from disk':null):`Opened ${folder.name}`};
    });
   });

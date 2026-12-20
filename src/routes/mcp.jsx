@@ -12,8 +12,9 @@ function Setup(){
  return <div className="max-w-4xl"><div className="page-head"><h1>MCP setup</h1><Link to="/help" className="quiet">Desktop guide <ArrowRight size={15}/></Link></div>
  <div className="panel divide-y divide-border [&>div]:p-6">
   <div className="grid gap-4"><h2>1. Install on your laptop</h2>
-   <p className="sub">The preview edits settings only. After exporting the project, run the installer in the project folder with Node 22.12+ and Python 3.11–3.13. It installs FastMCP and the Markdown server in a private Python environment and prints its location.</p>
-   <CodeBlock text="node src/local/setup.js"/>
+   <p className="sub">The preview edits settings only. After exporting the project, run the installer in the project folder with Node 22.12+ and Python 3.11–3.13. It installs FastMCP and the Markdown server, reads a temporary checkpoint through the gateway, and prints the installation directory.</p>
+   <CodeBlock text="node src/local/setup.js --design-skill"/>
+   <p className="sub">Omit the optional --design-skill flag to skip installing Emil Kowalski’s design skill in your exported Claude Code and Codex project.</p>
    <label className="label">NexusCore directory printed by the installer<input className="field font-mono" placeholder="/Users/me/.nexuscore" value={entry} onChange={e=>setEntry(e.target.value)}/></label>
    {entry!==root&&<div><button className="control" disabled={!valid} onClick={()=>change({home:entry,prepared:false},'Updated gateway directory')}>Save directory</button></div>}
   </div>

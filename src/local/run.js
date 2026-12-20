@@ -1,4 +1,5 @@
 // Export-only local launcher: build in memory, then serve the generated assets only.
+import { chdir } from 'node:process';
 import { createServer } from 'node:http';
 import { homedir } from 'node:os';
 import { resolve,extname } from 'node:path';
@@ -8,7 +9,7 @@ import react from '@vitejs/plugin-react';
 
 const root=fileURLToPath(new URL('./',import.meta.url));
 const src=resolve(root,'..'), project=resolve(src,'..');
-process.chdir(project);
+chdir(project);
 const bundle=await build({configFile:false,root,publicDir:false,plugins:[react()],resolve:{alias:{'@':src}},
  css:{postcss:project},define:{'import.meta.env.NEXUS_HOME':JSON.stringify(resolve(homedir(),'.nexuscore'))},
  build:{write:false,emptyOutDir:false,sourcemap:false}});

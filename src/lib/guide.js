@@ -7,10 +7,12 @@ Use the portable layout of [Obsidian](https://obsidian.md) and a single tools la
 Use Node 22.12 or 24 and Python 3.11–3.13. Review the third-party dependencies and run in the exported root:
 
     npm ci
-    node src/local/setup.js
+    node src/local/setup.js --design-skill
     node src/local/run.js
 
-First installation requires network access. The setup script installs FastMCP and trsdn-obsidian-mcp in ~/.nexuscore/runtime. The launcher builds the same React route components in memory, with no hosted shell, authentication, telemetry or external fonts. Open the printed loopback URL in Chrome or Edge. Do not deploy this local launcher to a network server. The UI and MCP processes are independent: stopping the UI doesn't revoke access. Optional UI guidance for your coding agent: npx skills@latest add emilkowalski/skills (review before installing).
+The installer checks a temporary read-only Markdown vault through a disposable MCP gateway. It does not inspect your existing clients, connectors or notes. The optional --design-skill flag installs the pinned emil-design-eng skill for this project in .agents/skills and .claude/skills. Review the linked repository first or omit the flag.
+
+First installation requires network access. The setup script installs FastMCP and trsdn-obsidian-mcp in ~/.nexuscore/runtime. The launcher builds the same React route components in memory, with no hosted shell, authentication, telemetry or external fonts. Open the printed loopback URL in Chrome or Edge. Do not deploy this local launcher to a network server. The UI and MCP processes are independent: stopping the UI doesn't revoke access. Restart your coding agents to discover newly installed skills.
 
 ## Data paths
 1. UI → File System Access API → user-selected Markdown folder. The browser application cannot acquire arbitrary filesystem permissions or discover absolute paths. A separate sample vault and My vault live in IndexedDB (origin/profile-specific); they are not directories. Clear site data only after backing up. The hosted preview can block folder access. Export a copy or download Markdown before leaving it. The on-disk note body contains ordinary Markdown and an optional trailing HTML comment for source and star metadata. The filename is its title. Existing frontmatter stays in place. A graph edge is a wikilink. Unique filenames are preferable. Use folder-qualified links for duplicates.

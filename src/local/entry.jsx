@@ -10,7 +10,8 @@ function LocalWorkspace(){
  return <HubProvider localHome={import.meta.env.NEXUS_HOME}><Shell><Outlet/></Shell><Toaster theme="dark"/></HubProvider>;
 }
 const root=createRootRoute({component:LocalWorkspace});
-const routes=import.meta.glob(['@/routes/*.jsx','!@/routes/__root.jsx'],{eager:true});
+// Match only desktop pages; never import the hosted root document or service modules.
+const routes=import.meta.glob('@/routes/[a-z]*.jsx',{eager:true});
 const children=Object.entries(routes).map(([file,{Route}])=>{
  const path='/'+file.split('/').pop().replace(/\.jsx$/,'').replace(/(^|\.)index$/,'').replaceAll('.','/');
  return Route.update({path,getParentRoute:()=>root});

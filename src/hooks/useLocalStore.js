@@ -14,8 +14,10 @@ export default function useLocalStore(){
    if(!saved){saved=initialStore();await putStore(conn,saved)}
    if(!alive)return;
    if(saved.mode==='disk'){
-    if(await saved.folder.queryPermission({mode:'readwrite'})==='granted'){
-     const listing=await readFolder(saved.folder);disk.current=listing.notes;
+    const permitted=await saved.folder.queryPermission({mode:'readwrite'})==='granted';
+    const listing=permitted?await readFolder(saved.folder).catch(error=>{toast.error(error.message);return null}):null;
+    if(listing){
+     disk.current=listing.notes;
      if(listing.skipped)toast.warning('Files over 2 MB are hidden.');
     }else saved={...saved,mode:'locked'};
    }
@@ -29,14 +31,18 @@ export default function useLocalStore(){
    setBusy(true);
    try{
     const current=latest.current;
-    const {patch,notes,event,ref}=await task(current,disk.current);
+    if(current.mode==='disk'&&(await fetchStore(db.current))?.revision!==current.revision)throw Error('Another window changed this workspace. Reload before editing.');
+    const result=await task(current,disk.current);
+    if(!result)return true;
+    const {patch,notes,event,ref}=result;
     const item=event?{id:crypto.randomUUID(),time:Date.now(),text:event,ref,mode:patch.mode||current.mode,folder:(patch.folder||current.folder)?.name}:null;
     const next={...current,...patch,revision:current.revision+1,feed:item?[item,...current.feed].slice(0,300):patch.feed??current.feed};
     await putStore(db.current,next);if(notes)disk.current=notes;
     latest.current=next;setData(next);return true;
    }finally{setBusy(false)}
   };
-  const result=queue.current.then(run);queue.current=result.catch(()=>{});return result;
+  const result=queue.current.then(()=>navigator.locks?navigator.locks.request('nexuscore:workspace',run):run());
+  queue.current=result.catch(()=>{});return result;
  }
  return {data,busy,issue,commit,files:disk.current};
 }
