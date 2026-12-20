@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {Buffer} from 'node:buffer';
-import keychain from './keychain.js';
+import keychain,{checkKeyring,keyringStatus} from './keychain.js';
 import {listModels} from './models.js';
 import {manage} from './schedule.js';
 
@@ -9,10 +9,8 @@ export const capability=randomUUID();
 async function execute(action,input){
  if(['schedule','jobs','run','remove'].includes(action))return manage(action,input);
  if(action==='models')return listModels();
- if(action==='keys'){
-  const entries=await Promise.all(['lm','openai','anthropic'].map(async name=>[name,Boolean(await keychain(name))]));
-  return Object.fromEntries(entries);
- }
+ if(action==='keys')return keyringStatus();
+ if(action==='checkKeyring')return {name:await checkKeyring()};
  if(action==='setKey'||action==='forgetKey'){
   await keychain(input.provider,action==='setKey'?'write':'delete',input.key);
   return {saved:action==='setKey'};
