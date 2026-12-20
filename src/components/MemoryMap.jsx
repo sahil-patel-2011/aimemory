@@ -14,8 +14,10 @@ export default function MemoryMap({notes,full=false,onOpen,project,showTools=tru
  useEffect(()=>{const ro=new ResizeObserver(([entry])=>setBox([entry.contentRect.width,entry.contentRect.height]));ro.observe(area.current);return ()=>ro.disconnect()},[]);
  const x=p=>(p.x-.5)*(w-30)*view.z+w/2+view.x, y=p=>(p.y-.5)*(h-32)*view.z+h/2+view.y;
  function zoom(delta){setView(v=>delta?{...v,z:Math.min(5,Math.max(.45,v.z+delta))}:{x:0,y:0,z:1})}
+ const neighbors=new Set(over?[over]:[]);
+ if(over)for(const [a,b] of edges){if(a===over)neighbors.add(b);if(b===over)neighbors.add(a);}
  const labels=[];
- const candidates=points.filter(p=>p.label||p===over||view.z>2.5||(full&&p.kind));
+ const candidates=points.filter(p=>(!over||neighbors.has(p))&&(p.label||p===over||view.z>2.5||(full&&p.kind)));
  const priority=p=>p===over?4:p.kind==='Project'?3:p.kind?2:1;
  for(const p of candidates.sort((a,b)=>priority(b)-priority(a))){
   const px=x(p),py=y(p);if(px<0||px>w||py<0||py>h)continue;
@@ -32,7 +34,7 @@ export default function MemoryMap({notes,full=false,onOpen,project,showTools=tru
    <svg width="100%" height="100%" className="absolute inset-0" aria-label="Linked memories">
     <defs>{[0,1,2,3,4,5].map(c=><radialGradient key={c} id={'halo'+c}><stop stopColor={color(c)} stopOpacity=".54"/><stop offset="1" stopColor={color(c)} stopOpacity="0"/></radialGradient>)}</defs>
     {edges.map(([a,b],i)=><line key={i} x1={x(a)} x2={x(b)} y1={y(a)} y2={y(b)} stroke={color(a.group)} strokeWidth={a===over||b===over?1.45:.8} opacity={over?(a===over||b===over?.9:.13):a.group===b.group?.37:.25}/>)}
-    {points.map(p=><g key={p.id} transform={`translate(${x(p)} ${y(p)})`} className="cursor-pointer" role="button" tabIndex={0} aria-label={(p.kind||'Memory')+': '+p.title} onFocus={()=>setOver(p)} onBlur={()=>setOver(null)} onPointerDown={e=>e.stopPropagation()} onMouseEnter={()=>setOver(p)} onMouseLeave={()=>setOver(null)} onClick={()=>onOpen?.(p)} onKeyDown={e=>{if(e.key==='Enter')onOpen?.(p)}}>
+    {points.map(p=><g key={p.id} transform={`translate(${x(p)} ${y(p)})`} className="cursor-pointer" opacity={!over||neighbors.has(p)?1:.26} role="button" tabIndex={0} aria-label={(p.kind||'Memory')+': '+p.title} onFocus={()=>setOver(p)} onBlur={()=>setOver(null)} onPointerDown={e=>e.stopPropagation()} onMouseEnter={()=>setOver(p)} onMouseLeave={()=>setOver(null)} onClick={()=>onOpen?.(p)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onOpen?.(p)}}}>
       <circle r={p.r*(p.label?3.9:2.4)} fill={`url(#halo${p.group})`} pointerEvents="none"/><title>{p.kind||'Memory'} · {p.title}</title>{p.kind?<rect x={-p.r} y={-p.r} width={p.r*2} height={p.r*2} rx={p.kind==='Project'?4:2} transform={p.kind==='Project'?undefined:'rotate(45)'} fill={color(p.group)} stroke="currentColor" strokeWidth={p===over?2:1}/>:<circle r={p.r+(p===over?2:0)} fill={color(p.group)} stroke="currentColor" strokeOpacity={p.label?.5:.22} strokeWidth={p.label?1:.6}/>}<circle r={Math.max(7,p.r)} fill="transparent"/>
     </g>)}
     {labels.map(({p,lx,ly,text})=><text key={p.id} className="graph-text" fontSize={w<430?11:12} x={lx} y={ly} textAnchor="middle">{text}</text>)}

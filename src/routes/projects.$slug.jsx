@@ -8,6 +8,8 @@ import ProjectForm from '@/components/projects/ProjectForm';
 import LinkMemories from '@/components/projects/LinkMemories';
 import DecisionForm from '@/components/projects/DecisionForm';
 import MemoryList from '@/components/MemoryList';
+import AgentMemorySetup from '@/components/projects/AgentMemorySetup';
+import ProjectAttachments from '@/components/projects/ProjectAttachments';
 export const Route=createFileRoute('/projects/$slug')({head:()=>({meta:[{title:'Project · NexusCore'}]}),validateSearch:s=>({kind:['decisions','recaps'].includes(s.kind)?s.kind:undefined}),component:Project});
 function Project(){
  const {projects,data,edit,save}=useHub(),{slug}=Route.useParams(),{kind}=Route.useSearch(),navigate=useNavigate();
@@ -23,6 +25,8 @@ function Project(){
   <div className="flex flex-wrap gap-2 items-center"><span className="sub mr-1">Connections</span>{p.links.map(ref=>{const o=options.find(x=>x.key===ref.key);return o?<Link key={o.key} className="control max-w-full truncate" {...o.to}>{o.label}</Link>:<span key={ref.key} className="sub">{ref.label} · unavailable</span>})}<button className="quiet text-primary" onClick={()=>set('edit')}><Plus size={14}/>Manage</button></div>
   <details className="border-t pt-3"><summary className="cursor-pointer font-medium">Memory rules</summary><p className="sub whitespace-pre-wrap mt-3 break-words">{p.rules}</p><button className="quiet mt-3" onClick={()=>copy(contextRules(p))}><Copy size={14}/>Copy project instructions</button></details>
  </section>
+ <AgentMemorySetup key={'agent-'+p.key} project={p}/>
+ <ProjectAttachments key={'files-'+p.key} project={p}/>
  <div className="flex gap-3 flex-wrap items-center mb-4"><button className="control" onClick={()=>edit({body:'\n\n'+projectTag(slug)})}><Plus size={16}/>New memory</button><button className="control" onClick={()=>set('link')}><Link2 size={16}/>Link memories</button><button className="control text-primary" onClick={()=>set('log')}><BookOpenCheck size={16}/>Log decision</button></div>
  <div className="flex flex-wrap gap-5 mb-3">{[[undefined,'All memories'],['decisions','Decisions'],['recaps','Recaps']].map(([value,title])=><Link key={title} to="/projects/$slug" params={{slug}} search={{kind:value}} className={'quiet '+(kind===value?'text-primary':'')}>{title}{kind===value?' · '+list.length:''}</Link>)}</div>
  <MemoryList key={kind||'all'} items={list} empty={kind==='decisions'?'No decisions logged yet.':kind==='recaps'?'Run a recollection to create a recap.':'Link existing notes or create a memory for this project.'}/>

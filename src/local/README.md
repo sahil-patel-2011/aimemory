@@ -14,6 +14,12 @@ The browser sample vault and My vault are local to the same browser and origin, 
 
 The `--design-skill` option adds [Emil Kowalski’s main design engineering skill](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng) and its license to this exported project for Claude Code and Codex. It skips existing skill directories. Review the source first, omit this flag to skip, then restart your agents.
 
+## Coding agents and vault backups
+
+In a project, open Coding agents & first-time import. Paste the export prompt into the current chat, review the Markdown it returns, and save it as a project memory. NexusCore cannot pull hidden provider history. After registering the vault with MCP, install the memory instructions and skill into your coding repository and restart your agent. Review the changed files, and trust supported lifecycle hooks only after review. Claude Code and Codex hooks remind the agent about project memory around compaction; they never read transcripts or force writes. Agent-created checkpoints depend on approved writes and the agent following the instructions.
+
+Project files are copied into the disk vault under NexusCore Attachments. Settings → Download vault ZIP backs up the active vault. For a disk vault this includes hidden files, binary attachments and empty folders, up to 1 GB and 15,000 entries; close applications editing the vault before creating backups. The ZIP is not encrypted. Restore by extracting into a dedicated empty folder and opening that folder. Launcher configuration and keychain credentials are separate.
+
 ## Project recollection
 
 Run setup again to install the OS keyring helper. Use your private OS account. The desktop launcher binds only to loopback. Its UI talks only to that launcher. Provider keys are written to macOS Keychain, Windows Credential Manager or Linux Secret Service, not browser storage. The desktop process requests a key at run time. Use an unlocked keychain. The preview cannot accept keys.

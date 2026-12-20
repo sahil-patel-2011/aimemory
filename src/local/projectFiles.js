@@ -22,7 +22,7 @@ async function loadNotes(root,p){
  const notes=[];let bytes=0,count=0;
  async function visit(dir,prefix=''){
   for(const entry of await readdir(dir,{withFileTypes:true})){
-   if(entry.name.startsWith('.')||entry.name==='node_modules'||entry.isSymbolicLink())continue;
+   if(entry.name.startsWith('.')||entry.name==='node_modules'||entry.isSymbolicLink()||(!prefix&&entry.isDirectory()&&entry.name==='NexusCore Attachments'))continue;
    const file=join(dir,entry.name),id=prefix+entry.name;
    if(entry.isDirectory()){if(await realpath(file)===file)await visit(file,id+'/');continue}
    if(!entry.isFile()||!entry.name.toLowerCase().endsWith('.md'))continue;

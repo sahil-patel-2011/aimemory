@@ -4,7 +4,7 @@ export async function readFolder(root){
  const notes=[];let bytes=0, skipped=0;
  async function visit(dir,prefix=''){
   for await(const handle of dir.values()){
-   if(handle.name.startsWith('.')||handle.name==='node_modules')continue;
+   if(handle.name.startsWith('.')||handle.name==='node_modules'||(!prefix&&handle.kind==='directory'&&handle.name==='NexusCore Attachments'))continue;
    const path=prefix+handle.name;
    if(handle.kind==='directory'){await visit(handle,path+'/');continue}
    if(!/\.md$/i.test(path))continue;
