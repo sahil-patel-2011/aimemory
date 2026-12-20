@@ -7,9 +7,10 @@ export const Route=createFileRoute('/models')({head:()=>({meta:[{title:'Models &
 function Models(){
  const {desktop}=useHub();
  return <div className="max-w-3xl"><div className="page-head"><h1>Models & API keys</h1><Link to="/recollection" className="quiet">Recollection <ArrowRight size={15}/></Link></div>
- <div className="grid gap-5"><LocalModel/>
- {desktop?<KeyManager/>:<section className="panel p-5 grid gap-3"><h2 className="flex items-center gap-2"><KeyRound size={17} className="text-primary"/>Desktop keychain</h2>
- <p className="sub">For privacy, this preview never accepts keys. After local setup, return to this page on your laptop to save or remove OpenAI, Anthropic and optional LM Studio credentials in your system keychain.</p>
+ <div className="grid gap-5">
+ {desktop?<KeyManager/>:<section className="panel p-5 grid gap-3"><h2 className="flex items-center gap-2"><KeyRound size={17} className="text-primary"/>API keys · local app only</h2>
+ <p className="sub">Open this page in the local NexusCore app to save, replace, or remove an OpenAI, Anthropic, or LM Studio key. The preview cannot access your operating system’s keyring. Don’t paste API keys into a chat.</p>
  <Link to="/help" className="control justify-self-start">Desktop setup <ArrowRight size={15}/></Link></section>}
+ <LocalModel/>
  <p className="sub">API providers may charge per run and receive the selected project’s contents. Without keys, choose the offline index, LM Studio with authentication off, or copy a task into an MCP-capable agent. There’s no automatic fallback to a cloud service.</p></div></div>;
 }

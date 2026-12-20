@@ -21,7 +21,7 @@ export default function KeyManager(){
  }
  async function update(provider,form){
   if(!form&&!window.confirm('Remove this key from the system keychain? Schedules using it may fail.'))return;
-  const key=form?.elements.credential.value.trim();form?.reset();
+  const key=form?.querySelector('input[type="password"]').value.trim();form?.reset();
   setBusy(true);error('');
   try{
    const result=await desktop(form?'setKey':'forgetKey',{provider,key});
@@ -30,7 +30,7 @@ export default function KeyManager(){
  }
  return <section className="panel p-5 grid gap-4">
   <h2 className="flex items-center gap-2"><ShieldCheck size={18} className="text-primary"/>API keys</h2>
-  <p className="sub">Keys stay in your operating system’s keyring across app restarts, not in browser storage, notes or backups. Saved keys aren’t checked with the provider.</p>
+  <p className="sub">Paste each key into its provider’s field, not into a chat. NexusCore saves it in your operating system’s keyring and uses it only to authenticate with that provider. It never becomes part of a model prompt.</p>
   <button type="button" className="control justify-self-start" onClick={verify} disabled={loading||busy||checking}>{checking?'Checking keyring…':'Check keyring'}</button>
   {loading&&<p className="sub" role="status">Reading keyring status…</p>}
   {verified&&<p className="sub" role="status">{verified}</p>}
@@ -38,7 +38,7 @@ export default function KeyManager(){
   {[['lm','LM Studio token (optional)'],['openai','OpenAI'],['anthropic','Anthropic']].map(([id,label])=>
    <form key={id} className="border-t pt-4 grid gap-2 min-w-0" autoComplete="off" onSubmit={e=>{e.preventDefault();update(id,e.currentTarget)}}>
     <div className="flex gap-2 justify-between items-center"><label htmlFor={'key-'+id} className="font-medium">{label}</label>{status?.[id]&&<span className="sub">Saved</span>}</div>
-    <div className="flex gap-2 items-center"><input id={'key-'+id} className="field flex-1" type="password" name="credential" autoComplete="new-password" required minLength={5} maxLength={4096} spellCheck={false} placeholder={status?.[id]?'Enter replacement key':'Paste key here'}/><button disabled={busy||loading||checking} className="control">Save</button>
+    <div className="flex gap-2 items-center"><input id={'key-'+id} className="field flex-1" type="password" autoComplete="new-password" required minLength={5} maxLength={4096} spellCheck={false} placeholder={status?.[id]?'Enter replacement key':'Paste key here'}/><button disabled={busy||loading||checking} className="control">Save</button>
     {status?.[id]&&<button type="button" className="iconbtn hover:text-destructive" onClick={()=>update(id)} aria-label={'Remove '+label+' key'} disabled={busy||loading||checking}><Trash2 size={16}/></button>}</div>
    </form>)}
  </section>;

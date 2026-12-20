@@ -1,6 +1,6 @@
 import { createFileRoute,Link } from '@tanstack/react-router';
 import { useState } from 'react';
-import { ArrowRight,FolderOpen,Terminal,Pencil,Trash2,Plus } from 'lucide-react';
+import { ArrowRight,FolderOpen,Terminal,Pencil,Trash2,Plus,KeyRound } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import ConnectorForm from '@/components/ConnectorForm';
 import { useHub } from '@/lib/context';
@@ -12,7 +12,7 @@ function Connectors(){
   const connectors=remove?data.connectors.filter(x=>x.id!==c.id):data.connectors.map(x=>x.id===c.id?{...x,enabled:!x.enabled}:x);
   change({connectors,prepared:false},`${remove?'Removed':c.enabled?'Disabled':'Enabled'} ${c.name} in gateway draft`);
  }
- return <><div className="page-head"><h1>Connectors</h1><button className="control" onClick={()=>edit({})}><Plus size={16}/>Add connector</button></div>
+ return <><div className="page-head"><h1>Tool connections</h1><div className="flex flex-wrap gap-2"><Link to="/models" className="control"><KeyRound size={16}/>API keys</Link><button className="control" onClick={()=>edit({})}><Plus size={16}/>Add connector</button></div></div>
  <div className="panel p-5 mb-5"><div className="flex justify-between gap-5 flex-wrap items-center"><h2>Shared desktop gateway</h2><Link to="/mcp" className="quiet">MCP setup <ArrowRight size={15}/></Link></div>
  <p className="sub mt-2 max-w-xl">Add a folder or installed tool once, then point every desktop app at the same configuration. Each app starts its own local process.</p></div>
  <Link to="/models" className="panel flex items-center gap-4 p-5 mb-5 hover:bg-muted"><div className="flex-1"><h2>LM Studio & LM Link</h2><p className="sub mt-2">Process memories on this laptop or a preferred linked device. Manage models and API keys.</p></div><ArrowRight size={16}/></Link>
