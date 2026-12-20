@@ -1,4 +1,5 @@
 import { createFileRoute,Link,useNavigate } from '@tanstack/react-router';
+import {useEffect} from 'react';
 import { ChevronRight,Copy,Download,Star,Pencil,Trash2 } from 'lucide-react';
 import { useHub,copy,attempt,dateText,noteRoute,pathFor } from '@/lib/context';
 import { tags,toMarkdown,saveFile } from '@/lib/vault';
@@ -8,8 +9,9 @@ import Markdown from '@/components/Markdown';
 import ProviderMark from '@/components/ProviderMark';
 export const Route=createFileRoute('/memory/$noteId')({head:()=>({meta:[{title:'Memory · NexusCore'}]}),component:Memory});
 function Memory(){
- const {noteId}=Route.useParams(),navigate=useNavigate(),{notes,save,edit,busy,data,projects}=useHub();
- const n=notes.find(t=>pathFor(t.id)===noteId);
+ const {noteId}=Route.useParams(),navigate=useNavigate(),{notes,save,edit,busy,data,projects,recordRecent}=useHub();
+ const n=notes.find(t=>pathFor(t.id)===noteId),id=n?.id;
+ useEffect(()=>{recordRecent('note',id);},[recordRecent,id]);
  if(!n)return <div className="empty">Memory not in this vault. <Link to="/memories" className="text-primary">All memories</Link></div>;
  const links=notes.filter(p=>p.id!==n.id&&wikilinks(p.body).some(s=>[n.title,n.id.slice(0,-3)].some(t=>s.toLowerCase()===t.toLowerCase())));
  async function remove(){if(!confirm(`Delete “${n.id}” ${data.mode==='disk'?'permanently from disk':'from this vault'}? This cannot be undone.`))return;const ok=await attempt(async()=>{await save(null,n);return true});if(ok)navigate({to:'/memories'})}
