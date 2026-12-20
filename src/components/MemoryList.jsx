@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { Star,FileText,ArrowRight,Clock3 } from 'lucide-react';
 import { useHub,attempt,when,dateText,noteRoute } from '@/lib/context';
 import { tags } from '@/lib/vault';
+import { isDecision,isRecap } from '@/lib/projectData';
 import { color,tones } from '@/lib/seed';
 import ProviderMark from '@/components/ProviderMark';
 export default function MemoryList({items,short=false,empty='No memories here yet.'}){
@@ -12,8 +13,9 @@ export default function MemoryList({items,short=false,empty='No memories here ye
   {!items.length&&<div className="empty">{empty}</div>}
   {items.slice(0,short?6:limit).map(n=>{
    const tag=tags(n.body)[0],ink=color(n.group);
+   const title=(isDecision(n)||isRecap(n))?n.body.match(/^# (.+)$/m)?.[1]||n.title:n.title;
    return <div className="memory-row relative" key={n.id}>
-    <Link {...noteRoute(n)} title={n.id} className="min-w-0 font-medium flex gap-3 items-center after:absolute after:inset-0"><FileText size={18} style={{color:ink}}/><span className="truncate">{n.title}</span></Link>
+    <Link {...noteRoute(n)} title={n.id} className="min-w-0 font-medium flex gap-3 items-center after:absolute after:inset-0"><FileText size={18} style={{color:ink}}/><span className="truncate">{title}</span></Link>
     <div className="mem-tag min-w-0">{tag&&<Link to="/tags" search={{tag}} className="tag relative" style={{'--tone':ink}}>{tones[n.group].toLowerCase()===tag?tones[n.group]:'#'+tag}</Link>}</div>
     <span className="sub mem-source items-center gap-2"><ProviderMark small app={n.source}/>{n.source}</span>
     <span className="sub tabular-nums" title={dateText(n.time)}>{when(n.time,now)}</span>

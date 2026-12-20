@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { fetchStore, getStore, initialStore, putStore } from '@/lib/vault';
 import { readFolder } from '@/lib/folders';
+import { sampleProjects } from '@/lib/projectLinks';
 import { toast } from 'sonner';
 
 export default function useLocalStore(){
@@ -11,7 +12,11 @@ export default function useLocalStore(){
   async function load(){
    const conn=await getStore();if(!alive){conn.close();return}db.current=conn;
    let saved=await fetchStore(conn);
-   if(!saved){saved=initialStore();await putStore(conn,saved)}
+   if(!saved?.projectVersion){
+    const current=saved||initialStore();
+    saved={...current,projectVersion:1,sample:sampleProjects(current.sample),revision:saved?current.revision+1:0};
+    await putStore(conn,saved);
+   }
    if(!alive)return;
    if(saved.mode==='disk'){
     const permitted=await saved.folder.queryPermission({mode:'readwrite'})==='granted';

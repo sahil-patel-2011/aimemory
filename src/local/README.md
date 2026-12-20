@@ -14,6 +14,16 @@ The browser sample vault and My vault are local to the same browser and origin, 
 
 The `--design-skill` option adds [Emil Kowalski’s main design engineering skill](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng) and its license to this exported project for Claude Code and Codex. It skips existing skill directories. Review the source first, omit this flag to skip, then restart your agents.
 
+## Project recollection
+
+Run setup again to install the OS keyring helper. Use your private OS account. The desktop launcher binds only to loopback. Its UI talks only to that launcher. Provider keys are written to macOS Keychain, Windows Credential Manager or Linux Secret Service, not browser storage. The desktop process requests a key at run time. Use an unlocked keychain. The preview cannot accept keys.
+
+Create a project in a disk vault, link its notes, then save the matching Markdown connector into ~/.nexuscore/nexus.json. The worker requires a dedicated real folder path, not a symlink. A separate local schedule authorizes a new dated Markdown recap in that folder without giving MCP agents write access. The worker matches the project identifier and reads all tagged originals including decisions. It skips hidden files, links and past recaps. Local indexing is deterministic; no remote AI is required. AI processing requires opt-in for each schedule and sends full tagged source files, including new or shared notes. The AI request limit is 240 KB; smaller models may have lower limits. No credentials or secrets belong in notes.
+
+For LM Studio start its local server on port 1234. Pair devices in LM Link and choose the preferred device in LM Studio first. For cloud processing, add a provider key and confirm the project scope. For keyless scheduling in an agent instead, paste the generated task into the desktop provider and confirm there. It is not created automatically.
+
+Schedules live outside the vault in ~/.nexuscore/recollection.json. One per project. Keep the local launcher running, not necessarily the browser tab. Times use the laptop clock. On wake, the latest missed run executes once, not once per missed interval. A claimed run that fails or is interrupted is not automatically retried. Open Recollection and refresh to see status. Removing the schedule stops future runs; clearing browser storage does not. To revoke access, remove schedules first, remove provider keys and update the saved gateway configuration.
+
 ## Icon license — Lobe Icons
 MIT License
 

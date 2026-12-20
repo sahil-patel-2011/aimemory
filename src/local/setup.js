@@ -12,7 +12,7 @@ const interpreter=argv.slice(2).find(arg=>!arg.startsWith('--'))||(windows?'pyth
 const run=(cmd,args)=>execFileSync(cmd,args,{stdio:'inherit',shell:false});
 run(interpreter,['-m','venv',runtime]);
 const python=windows?join(runtime,'Scripts','python.exe'):join(runtime,'bin','python');
-run(python,['-m','pip','install','fastmcp==3.4.16','trsdn-obsidian-mcp==0.1.2']);
+run(python,['-m','pip','install','fastmcp==3.4.16','trsdn-obsidian-mcp==0.1.2','keyring==25.6.0']);
 run(python,['-m','pip','check']);
 await check(home);
 if(argv.includes('--design-skill'))await designSkill();

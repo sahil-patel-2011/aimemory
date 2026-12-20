@@ -15,7 +15,10 @@ export default function Shell({children}){
  useEffect(()=>{pane.current.scrollTop=0;setDrawer(false)},[path]);
  useEffect(()=>{
   function handle({detail:{intent,id}}){
-   if(intent==='create'||intent==='share')edit({});
+   if(intent==='create'||intent==='share'){
+    const slug=path.match(/^\/projects\/([a-z0-9-]+)\/?$/)?.[1];
+    edit(slug?{body:'\n\n#project/'+slug}:{});
+   }
    if(intent==='account.signout')logout?.();
    if(intent==='notifications.open'){const event=feed.find(e=>e.id===id);attempt(()=>read(id));const n=notes.find(n=>n.id===event?.ref);navigate(n?noteRoute(n):{to:'/activity'});return}
    const to={'help.docs':'/help','help.shortcuts':'/shortcuts','account.profile':'/profile','account.preferences':'/settings','notifications.all':'/activity'}[intent];

@@ -4,13 +4,13 @@ import { LayoutGrid,Layers3,Cable,PanelLeft,ChevronDown,Settings,BookOpen,X,LogO
 import {useHub} from '@/lib/context';
 import {useFlyouts,walk} from '@/hooks/useFlyouts';
 const groups=[
- [LayoutGrid,'Workspace',[['Overview','/'],['Activity','/activity'],['Starred','/starred']]],
- [Layers3,'Memory vault',[['All memories','/memories'],['Graph view','/graph'],['Tags','/tags']]],
- [Cable,'Connections',[['AI providers','/providers'],['Connectors','/connectors'],['MCP setup','/mcp']]]
+ [LayoutGrid,'Workspace',[['Overview','/'],['Projects','/projects'],['Activity','/activity'],['Starred','/starred']]],
+ [Layers3,'Memory vault',[['All memories','/memories'],['Graph view','/graph'],['Recollection','/recollection'],['Tags','/tags']]],
+ [Cable,'Connections',[['AI providers','/providers'],['Connectors','/connectors'],['Models & API keys','/models'],['MCP setup','/mcp']]]
 ];
 export default function Sidebar({path,rail,toggle,drawer,dismiss,phone,action}){
  const {account,logout}=useHub(),nav=useRef(),root=useRef(),marker=useRef();
- const url=path.startsWith('/memory/')?'/memories':path.startsWith('/providers/')?'/providers':path;
+ const url=path.startsWith('/projects/')?'/projects':path.startsWith('/memory/')?'/memories':path.startsWith('/providers/')?'/providers':path;
  const owner=groups.findIndex(g=>g[2].some(([,to])=>url===to));
  const [open,expand]=useState(null), fly=useFlyouts(root,rail);
  useEffect(()=>{expand(phone?owner:null)},[phone]);

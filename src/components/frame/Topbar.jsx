@@ -16,7 +16,7 @@ export default function Topbar({phone,open,action,rail,path,trigger}){
  return <><header className={'as1-header '+(take?'take':'')}>
   <button ref={trigger} className="plate mobile" aria-label="Open navigation" onClick={open}><Menu size={19}/></button>
   <SearchBox phone={phone} take={take} setTake={setTake}/>
-  <span className="grow"/><span className="local"><i/>{busy?'Saving…':'Local only'}</span>
+  <span className="grow"/><span className="local"><i/>{busy?'Saving…':'Local storage'}</span>
   {['help','notes'].map(kind=><Instrument key={kind} kind={kind} count={count} open={menu?.kind===kind} onToggle={e=>toggle(e,kind)}/>)}
   <button className="plate avatar" aria-label="Account" aria-expanded={menu?.kind==='account'} onClick={e=>phone?open():toggle(e,'account')}><UserRound size={17}/></button>
   <button className="as1-share" aria-label="New memory" onClick={()=>action('create')}><span>New memory</span><span><i><ArrowUpRight size={16}/><ArrowUpRight size={16}/></i></span></button>

@@ -22,6 +22,7 @@
 .as1-parent{color:var(--as1-text);font-weight:500}.as1-parent svg:last-child{margin-left:auto;color:var(--as1-text-2);transition:transform .2s}.as1-navsec:not(.expanded) .as1-parent svg:last-child{transform:rotate(-90deg)}
 .as1-submenu{display:grid;grid-template-rows:0fr;transition:grid-template-rows .2s var(--as1-ease)}.as1-submenu>div{overflow:hidden;min-height:0;visibility:hidden}.expanded .as1-submenu{grid-template-rows:1fr}.expanded .as1-submenu>div{visibility:visible}
 .as1-submenu-body{padding:3px 0;position:relative}.as1-child{height:36px;gap:14px;font-size:13.5px;padding-left:23px;white-space:nowrap}
+@media (min-width:720px) and (max-height:830px){.as1-side .as1-brand{margin-top:17px;margin-bottom:40px}.as1-side .as1-collapse{top:58px}.as1-side .as1-navrow{height:36px}.as1-side .as1-navsec+.as1-navsec{margin-top:6px}.as1-side .as1-child{height:32px}.as1-side .as1-submenu-body:before{mask:repeating-linear-gradient(to bottom,transparent 0 5px,black 5px 6px,transparent 6px 26px,black 26px 27px,transparent 27px 32px)}.as1-side .as1-navfoot{padding-bottom:12px}}
 .as1-tick{display:block;width:24px;height:1px;background:var(--as1-tick-nav)}
 .as1-submenu-body:before{content:'';position:absolute;left:23px;top:3px;bottom:3px;width:12px;background:var(--as1-tick-nav);opacity:.55;mask:repeating-linear-gradient(to bottom,transparent 0 6px,black 6px 7px,transparent 7px 30px,black 30px 31px,transparent 31px 36px);transition:transform .2s;transform-origin:left;pointer-events:none}
 .as1-submenu-body:hover:before{transform:scaleX(1.25)}
