@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {useLocation,useNavigate} from '@tanstack/react-router';
 import Sidebar from '@/components/frame/Sidebar';
 import Topbar from '@/components/frame/Topbar';
+import MobileNav from '@/components/frame/MobileNav';
 import {useHub,noteRoute,attempt} from '@/lib/context';
 
 export default function Shell({children}){
@@ -36,6 +37,7 @@ export default function Shell({children}){
   <Sidebar {...{path,rail,toggle,drawer,dismiss,phone,action}}/>
   <div className="as1-main" inert={drawer}><Topbar {...{path,phone,action,rail,trigger}} open={()=>setDrawer(true)}/>
    <main tabIndex={0} ref={pane} className="as1-content"><div className="as1-page">{children}</div></main>
+   <MobileNav path={path}/>
   </div>{drawer&&<button aria-label="Dismiss drawer" tabIndex={-1} onClick={dismiss} className="absolute inset-0 bg-background/60 z-[5]"/>}
  </div></section>;
 }

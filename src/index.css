@@ -1,5 +1,6 @@
 @import './components/frame/frame.css';
 @import './components/frame/interaction.css';
+@import './components/frame/navigation.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
