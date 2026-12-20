@@ -1,4 +1,5 @@
 import { parseNote,sortNotes,toMarkdown } from '@/lib/vault';
+import { archiveVersion,changedVersions } from '@/lib/memoryArchive';
 
 export async function readFolder(root){
  const notes=[];let bytes=0, skipped=0;
@@ -22,14 +23,30 @@ async function destination(root,id,create=false){
  const name=parts.pop();let dir=root;for(const path of parts)dir=await dir.getDirectoryHandle(path,{create});return {dir,name};
 }
 export async function writeText(handle,body){const writable=await handle.createWritable();await writable.write(body);await writable.close()}
-export async function writeNote(root,next,base){
+async function archiveDiskVersion(root,note){
+ const {path,raw}=await archiveVersion(note.id,note.raw,note.time);
+ const parts=path.split('/'),name=parts.pop();let dir=root;
+ for(const part of parts)dir=await dir.getDirectoryHandle(part,{create:true});
+ const handle=await dir.getFileHandle(name,{create:true}),file=await handle.getFile();
+ const stored=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+ if(stored===raw)return;
+ if(file.size)throw Error('The archive copy does not match its original. The memory was not changed.');
+ await writeText(handle,raw);
+}
+export async function writeNote(root,next,base,{archive=false}={}){
  const {dir,name}=await destination(root,(next||base).id,!base);
  if(!base)for await(const key of dir.keys())if(key.toLowerCase()===name.toLowerCase())throw Error(`“${name}” already exists. Nothing was overwritten.`);
- const handle=await dir.getFileHandle(name,{create:!base});const disk=await handle.getFile();
- const text=new TextDecoder('utf-8',{ignoreBOM:true}).decode(await disk.arrayBuffer());
- if(base?text!==base.raw:disk.size>0)throw Error('The file changed on disk. Copy your edits, then refresh the vault before saving.');
+ let handle;
+ if(base){
+  handle=await dir.getFileHandle(name);const disk=await handle.getFile();
+  const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await disk.arrayBuffer());
+  if(text!==base.raw)throw Error('The file changed on disk. Copy your edits, then refresh the vault before saving.');
+ }
+ const raw=next?toMarkdown(next):null;
+ if(archive)for(const note of changedVersions(base,next&&{...next,raw}))await archiveDiskVersion(root,note);
  if(!next){await dir.removeEntry(name);return null}
- const raw=toMarkdown(next);await writeText(handle,raw);return {...next,raw,time:(await handle.getFile()).lastModified};
+ if(!handle){handle=await dir.getFileHandle(name,{create:true});if((await handle.getFile()).size)throw Error('The file changed on disk. Nothing was overwritten.');}
+ await writeText(handle,raw);return {...next,raw,time:(await handle.getFile()).lastModified};
 }
 export async function exportFolder(notes){
  const folder=await window.showDirectoryPicker({mode:'readwrite'});

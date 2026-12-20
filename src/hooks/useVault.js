@@ -1,8 +1,12 @@
 import { useEffect } from 'react';
 import { toast } from 'sonner';
-import { sortNotes,category,parseNote } from '@/lib/vault';
+import { sortNotes,category,parseNote,toMarkdown } from '@/lib/vault';
+import { archiveVersion,changedVersions,isProjectMemory } from '@/lib/memoryArchive';
 import { readFolder,writeNote } from '@/lib/folders';
 import { attempt } from '@/lib/context';
+
+const withRaw=n=>n&&({...n,raw:n.raw??toMarkdown(n)});
+const versions=notes=>Promise.all(notes.map(n=>archiveVersion(n.id,n.raw,n.time)));
 
 export default function useVault({data,commit,files,busy}){
  const mode=data?.mode;
@@ -39,9 +43,10 @@ export default function useVault({data,commit,files,busy}){
    const current=mode==='disk'?disk:d[mode],id=(next||base).id;
    const old=current.find(n=>n.id===id);
    if(base?old?.body!==base.body:current.some(n=>n.id.toLowerCase()===id.toLowerCase()))throw Error(base?'This memory changed. Copy your edits and reopen it.':'That name is taken. Choose another title.');
-   const value=mode==='disk'?await writeNote(d.folder,next,base):next;
+   const value=mode==='disk'?await writeNote(d.folder,next,base,{archive:true}):next;
+   const archive=mode==='personal'?await versions(changedVersions(withRaw(old),withRaw(next))):undefined;
    const updated=sortNotes([...(value?[value]:[]),...current.filter(n=>n.id!==id)]);
-   return {...(mode==='disk'?{patch:{},notes:updated}:{patch:{[mode]:updated}}),event:`${!value?'Deleted':!base?'Created':base.star!==value.star?(value.star?'Starred':'Unstarred'):'Edited'} ${id}`,ref:value?id:null};
+   return {...(mode==='disk'?{patch:{},notes:updated}:{patch:{[mode]:updated}}),archive,event:`${!value?'Deleted':!base?'Created':base.star!==value.star?(value.star?'Starred':'Unstarred'):'Edited'} ${id}`,ref:value?id:null};
   });return next;
  }
  async function importFiles(list){
@@ -49,10 +54,12 @@ export default function useVault({data,commit,files,busy}){
   return attempt(()=>commit(async d=>{
    if(!incoming.length||incoming.some(f=>f.size>2097152))throw Error('Select Markdown files up to 2 MB each.');
    const unique=new Set(d.personal.map(n=>n.id.toLowerCase()));const add=[];
-   for(const f of incoming){if(unique.has(f.name.toLowerCase()))continue;unique.add(f.name.toLowerCase());add.push(parseNote(f.name,await f.text(),f.lastModified))}
+   const originals=[];
+   for(const f of incoming){if(unique.has(f.name.toLowerCase()))continue;unique.add(f.name.toLowerCase());const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer());const note=parseNote(f.name,raw,f.lastModified);add.push(note);if(isProjectMemory(note))originals.push({...note,raw})}
    if(!add.length)throw Error('Those filenames already exist in My vault.');
    const event=`Imported ${add.length} memories to My vault · ${incoming.length-add.length} skipped`;
-   toast.info(event);return {patch:{personal:sortNotes([...d.personal,...add]),mode:'personal'},event};
+   const archive=await versions(originals);
+   toast.info(event);return {patch:{personal:sortNotes([...d.personal,...add]),mode:'personal'},archive,event};
   }));
  }
  return {notes,name,change,save,switchVault,importFiles,openFolder};

@@ -39,10 +39,10 @@ export default function useLocalStore(){
     if(current.mode==='disk'&&(await fetchStore(db.current))?.revision!==current.revision)throw Error('Another window changed this workspace. Reload before editing.');
     const result=await task(current,disk.current);
     if(!result)return true;
-    const {patch,notes,event,ref}=result;
+    const {patch,notes,event,ref,archive}=result;
     const item=event?{id:crypto.randomUUID(),time:Date.now(),text:event,ref,mode:patch.mode||current.mode,folder:(patch.folder||current.folder)?.name}:null;
     const next={...current,...patch,revision:current.revision+1,feed:item?[item,...current.feed].slice(0,300):patch.feed??current.feed};
-    await putStore(db.current,next);if(notes)disk.current=notes;
+    await putStore(db.current,next,archive);if(notes)disk.current=notes;
     latest.current=next;setData(next);return true;
    }finally{setBusy(false)}
   };

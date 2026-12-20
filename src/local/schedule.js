@@ -24,8 +24,9 @@ export function manage(action,input){
  if(action==='jobs')return jobs;
  return once(async()=>{
   if(action==='remove'){await persist(jobs.filter(j=>j.key!==input.key));return jobs}
-  const job=validate(input);const {p}=await approvedVault(job);await checkKey(job.engine);
+  const job=validate(input);
   if(action==='run')return createRecap(job);
+  const {p}=await approvedVault(job);await checkKey(job.engine);
   if(job.cadence==='manual')throw Error('Select a schedule.');
   const item={...job,name:p.name,next:nextTime(job,Date.now()),status:'Scheduled'};
   await persist([...jobs.filter(j=>j.key!==job.key),item]);return jobs;

@@ -1,4 +1,4 @@
-import { toMarkdown } from '@/lib/vault';
+import { browserArchive,toMarkdown } from '@/lib/vault';
 
 const enc=new TextEncoder();
 const maxBytes=1024*1024*1024;
@@ -22,8 +22,12 @@ async function* diskEntries(dir,prefix='',depth=0){
   else{const file=await h.getFile();yield [prefix+h.name,file,file.lastModified];}
  }
 }
-export async function vaultZip(folder,notes,onProgress){
- const entries=folder?diskEntries(folder):notes.map(n=>[n.id,new Blob([toMarkdown(n)]),n.time]);
+async function* browserEntries(notes,includeArchive){
+ for(const n of notes)yield [n.id,new Blob([toMarkdown(n)]),n.time];
+ if(includeArchive)yield* browserArchive();
+}
+export async function vaultZip(folder,notes,onProgress,includeArchive=false){
+ const entries=folder?diskEntries(folder):browserEntries(notes,includeArchive);
  const parts=[],central=[];let offset=0,indexBytes=0,count=0;
  for await(const [path,file,time] of entries){
   const name=enc.encode(path),size=file?.size||0,dir=!file;
