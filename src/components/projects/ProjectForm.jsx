@@ -4,7 +4,7 @@ import { Dialog,DialogContent,DialogTitle,DialogDescription } from '@/components
 import { defaults,projectDocument,slugify,memberTags } from '@/lib/projectData';
 import { connections,projectRoute } from '@/lib/projectLinks';
 import { useHub } from '@/lib/context';
-export default function ProjectForm({project,close}){
+export default function ProjectForm({project,close,onSaved}){
  const {save,data,busy,projects,notes}=useHub(),navigate=useNavigate();
  const [name,setName]=useState(project?.name||''),[description,describe]=useState(project?.description||''),[rules,update]=useState(project?.rules||defaults);
  const [chosen,choose]=useState(project?.links.map(l=>l.key)||[]),[issue,error]=useState('');
@@ -17,7 +17,7 @@ export default function ProjectForm({project,close}){
   if([description,rules].some(s=>/^## (Project connections|Memory rules)$|<!-- end-rules -->/m.test(s)))return error('Choose different headings for the brief or rules.');
   const links=options.filter(o=>chosen.includes(o.key)).map(({key,label})=>({key,label}));
   const item={slug,key:project?.key||crypto.randomUUID(),name:name.trim(),description:description.trim(),rules:rules.trim(),links};
-  try{await save(projectDocument(item),project?.note);close();navigate(projectRoute(item))}catch(err){error(err.message)}
+  try{await save(projectDocument(item),project?.note);close();if(onSaved)onSaved(item);else navigate(projectRoute(item))}catch(err){error(err.message)}
  }
  const existing=!project&&slug?notes.filter(n=>memberTags(n.body).includes(slug)).length:0;
  return <Dialog open onOpenChange={v=>!v&&!busy&&close()}><DialogContent className="bg-card max-w-xl max-h-[92dvh] overflow-auto">

@@ -6,13 +6,15 @@ import { color } from '@/lib/seed';
 import {useHub} from '@/lib/context';
 import {projectGraph,graphRoute} from '@/lib/projectLinks';
 
-export default function MemoryMap({notes,full=false,onOpen,project,model,selected}) {
+export default function MemoryMap({notes,full=false,onOpen,project,model,selected,bookmark,focusRequest=0}) {
  const {data,projects}=useHub();
  const {points,edges}=useMemo(()=>model||graph(projectGraph(notes,project?[project]:projects,data,false)),[model,notes,projects,project,data]);
- const [box,setBox]=useState([620,290]), [view,setView]=useState({z:1,x:0,y:0}), [hover,setOver]=useState(null);
+ const [box,setBox]=useState([620,290]), [view,setView]=useState(()=>bookmark?.view||{z:1,x:0,y:0}), [hover,setOver]=useState(null);
  const area=useRef(null), drag=useRef(null), [w,h]=box, uid=useId();
  const over=selected||(points.includes(hover)?hover:null),sx=selected?.x,sy=selected?.y;
- useEffect(()=>{if(sx!=null&&sy!=null)setView(v=>({...v,x:(.5-sx)*(w-30)*v.z,y:(.5-sy)*(h-32)*v.z}));},[sx,sy,w,h]);
+ const lastFocus=useRef(0);
+ useEffect(()=>{if(focusRequest!==lastFocus.current&&sx!=null&&sy!=null){lastFocus.current=focusRequest;setView(v=>({...v,x:(.5-sx)*(w-30)*v.z,y:(.5-sy)*(h-32)*v.z}));}},[focusRequest,sx,sy,w,h]);
+ useEffect(()=>{if(bookmark)bookmark.view=view;},[bookmark,view]);
  useEffect(()=>{const ro=new ResizeObserver(([entry])=>setBox([entry.contentRect.width,entry.contentRect.height]));ro.observe(area.current);return ()=>ro.disconnect()},[]);
  const x=p=>(p.x-.5)*(w-30)*view.z+w/2+view.x, y=p=>(p.y-.5)*(h-32)*view.z+h/2+view.y;
  function zoom(delta){setView(v=>delta?{...v,z:Math.min(5,Math.max(.45,v.z+delta))}:{x:0,y:0,z:1})}

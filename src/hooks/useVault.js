@@ -10,16 +10,24 @@ export default function useVault({data,commit,files,busy}){
  const name=mode==='sample'?'Sample vault':mode==='personal'?'My vault':data?.folder?.name;
  const change=(patch,event)=>attempt(()=>commit(()=>({patch,event})));
  const switchVault=mode=>change({mode},`Opened ${mode==='sample'?'sample vault':'personal vault'}`);
- function openFolder(restore=false,refresh=false){
+ function openFolder(restore=false,refresh=false,folderKey){
   return attempt(async()=>{
-   const folder=restore?data.folder:await window.showDirectoryPicker({mode:'readwrite'});
+   const picked=folderKey?data.recentFolders?.find(entry=>entry.key===folderKey):null;
+   if(folderKey&&!picked)throw Error('That folder is no longer in your recent vaults. Open it again.');
+   const folder=picked?.handle||(restore?data.folder:await window.showDirectoryPicker({mode:'readwrite'}));
    if(!refresh && await folder.requestPermission({mode:'readwrite'})!=='granted')throw Error('Folder access was not granted.');
    return commit(async(d,prior)=>{
     if(refresh&&(d.folder!==folder||d.mode!=='disk'))return {patch:{}};
     const {notes:items,skipped}=await readFolder(folder);if(skipped)toast.warning(`${skipped} files over 2 MB skipped.`);
     const differs=prior.length!==items.length||items.some((n,i)=>n.time!==prior[i]?.time||n.id!==prior[i]?.id||n.raw!==prior[i]?.raw);
     if(refresh&&!differs)return null;
-    return {patch:{mode:'disk',folder},notes:items,event:refresh?(differs?'Refreshed changes from disk':null):`Opened ${folder.name}`};
+    if(refresh)return {patch:{},notes:items,event:'Refreshed changes from disk'};
+    const recent=[...(d.recentFolders||[])];
+    if(d.folder&&!recent.some(entry=>entry.key===d.folderKey))recent.push({key:d.folderKey||'previous-folder',handle:d.folder});
+    let entry=picked;
+    if(!entry)for(const candidate of recent){if(await folder.isSameEntry(candidate.handle)){entry=candidate;break;}}
+    const current={key:entry?.key||crypto.randomUUID(),handle:folder};
+    return {patch:{mode:'disk',folder,folderKey:current.key,recentFolders:[current,...recent.filter(item=>item.key!==current.key)].slice(0,12)},notes:items,event:`Opened ${folder.name}`};
    });
   });
  }
