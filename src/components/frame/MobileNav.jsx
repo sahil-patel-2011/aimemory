@@ -2,7 +2,7 @@ import {Link} from '@tanstack/react-router';
 import {atRoute,projects,memories,graph,tools,memoryItems,toolItems} from '@/components/frame/navigation';
 
 const tabs=[
- ['Projects',projects,[projects]],['Memory',memories,memoryItems],['Graph',graph,[graph]],['AI tools',tools,toolItems],
+ ['Memories',memories,memoryItems],['Projects',projects,[projects]],['Graph',graph,[graph]],['Connect AI',tools,toolItems],
 ];
 export default function MobileNav({path}){
  return <nav aria-label="Workspace shortcuts" className="as1-mobile-tabs">

@@ -1,18 +1,25 @@
-import {Activity,BookOpen,Cable,Cpu,FolderKanban,History,LayoutGrid,Layers3,Network,Plug,Settings,Sparkles,Star,Tags} from 'lucide-react';
+import {BookOpen,Cable,Cpu,FileText,FolderKanban,History,House,Network,Plug,Settings,Sparkles,Star,Tags} from 'lucide-react';
 
 const item=(label,to,icon,subpaths=[])=>({label,to,icon,subpaths});
-export const projects=item('Projects','/projects',FolderKanban);
-export const memories=item('All memories','/memories',Layers3,['/memory']);
-export const graph=item('Memory graph','/graph',Network);
-export const tools=item('Tool connections','/connectors',Cable);
-export const memoryItems=[memories,item('Starred','/starred',Star),item('Tags','/tags',Tags),item('Recollection','/recollection',History)];
-export const toolItems=[tools,item('Shared MCP setup','/mcp',Plug),item('AI apps','/providers',Sparkles),item('Models & API keys','/models',Cpu)];
-export const groups=[
- {title:'Workspace',items:[item('Overview','/',LayoutGrid),projects,graph,item('Activity','/activity',Activity)]},
- {title:'Memory',items:memoryItems},
- {title:'AI tools',items:toolItems},
+export const memoryItems=[
+ item('All notes','/memories',FileText,['/memory']),
+ item('Starred','/starred',Star),
+ item('Tags','/tags',Tags),
+ item('Recaps','/recollection',History),
 ];
-export const utilities=[item('Settings','/settings',Settings,['/profile']),item('Help & Docs','/help',BookOpen,['/shortcuts'])];
+export const toolItems=[
+ item('AI apps','/providers',Sparkles),
+ item('Folders & tools','/connectors',Cable),
+ item('MCP setup','/mcp',Plug),
+ item('Models & keys','/models',Cpu),
+];
+export const home=item('Home','/',House,['/activity']);
+export const memories=item('Memories','/memories',FileText,['/memory','/starred','/tags','/recollection']);
+export const projects=item('Projects','/projects',FolderKanban);
+export const graph=item('Graph','/graph',Network);
+export const tools=item('Connect AI','/providers',Sparkles,['/connectors','/mcp','/models']);
+export const primary=[home,memories,projects,graph,tools];
+export const utilities=[item('Guide','/help',BookOpen,['/shortcuts']),item('Settings','/settings',Settings,['/profile'])];
 export function atRoute(path,{to,subpaths}){
  return path===to||(to!=='/'&&path.startsWith(to+'/'))||subpaths.some(base=>path===base||path.startsWith(base+'/'));
 }

@@ -1,26 +1,27 @@
-.as1-direct-side .as1-brandbar{position:relative;display:flex;align-items:center;flex:none;min-height:75px;padding:0 13px 0 18px}
-.as1-direct-side .as1-brand{margin:0;min-width:0;flex:1;font-size:20px}
+.as1-direct-side{background:hsl(var(--card))}
+.as1-direct-side .as1-brandbar{position:relative;display:flex;align-items:center;gap:8px;flex:none;min-height:58px;padding:0 10px 0 14px;border-bottom:1px solid var(--as1-hairline)}
+.as1-direct-side .as1-brand{margin:0;min-width:0;flex:1;gap:10px;font-size:16px;font-weight:650;letter-spacing:-.03em;line-height:1.2;color:hsl(var(--foreground))}
+.as1-brand-tile{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:hsl(var(--foreground));color:hsl(var(--background))}
 .as1-direct-side .side-close{position:static;flex:none}
-.as1-direct-side .as1-nav{padding:0 11px 8px;scrollbar-width:thin;overscroll-behavior:contain}
-.as1-direct-side .as1-navfoot{padding:8px 11px 12px;border-top:1px solid var(--as1-hairline)}
-.as1-nav-label{padding:0 10px 5px;color:var(--as1-text-2);font-size:10px;font-weight:650;letter-spacing:.11em;text-transform:uppercase}
-.as1-direct-group+.as1-direct-group{margin-top:14px}
-.as1-direct-side .as1-navrow{height:36px;border-radius:8px;gap:10px;padding:0 10px;font-size:13px;text-decoration:none}
+.as1-direct-side .as1-nav{display:flex;flex-direction:column;gap:3px;padding:12px 10px;scrollbar-width:thin;overscroll-behavior:contain}
+.as1-direct-side .as1-navfoot{display:flex;flex-direction:column;gap:2px;padding:10px;border-top:1px solid var(--as1-hairline)}
+.as1-direct-side .as1-navrow,.as1-direct-side .as1-navfoot .as1-navrow{height:40px;border-radius:10px;gap:11px;padding:0 12px;font-size:14px;font-weight:500;color:hsl(var(--muted-foreground));text-decoration:none}
 .as1-direct-side .as1-navrow span{text-overflow:ellipsis}
-.as1-direct-side .as1-navrow:hover{background:hsl(var(--muted)/.72)}
-.as1-direct-side .as1-navrow.current{color:var(--as1-accent);background:hsl(var(--primary)/.12);font-weight:600}
-.as1-direct-side .as1-navrow.current:before{content:'';position:absolute;inset:8px auto 8px 0;width:2px;border-radius:2px;background:currentColor}
-.as1-direct-side .as1-collapse{position:static;flex:none;border-radius:7px}
-.as1-direct-side .as1-collapse:hover{background:hsl(var(--muted))}
+.as1-direct-side .as1-navrow:hover,.as1-direct-side .as1-navfoot .as1-navrow:hover{background:hsl(var(--muted)/.7);color:hsl(var(--foreground))}
+.as1-direct-side .as1-navrow.current,.as1-direct-side .as1-navfoot .as1-navrow.current{color:hsl(var(--foreground));background:hsl(var(--secondary));font-weight:600}
+.as1-direct-side .as1-navrow.current svg,.as1-direct-side .as1-navfoot .as1-navrow.current svg{color:hsl(var(--primary))}
+.as1-direct-side .as1-navrow.current:before{display:none}
+.as1-direct-side .as1-collapse{position:static;flex:none;width:32px;height:32px;border-radius:8px}
+.as1-direct-side .as1-collapse:hover{background:hsl(var(--muted));color:hsl(var(--foreground))}
 .as1-mobile-tabs,.as1-mobile-brand{display:none}
 @container as1-root (width >= 720px){
- .as1-collapsed .as1-direct-side .as1-brandbar{flex-direction:column;gap:5px;padding:13px 0 8px;min-height:0}
+ .as1-shell:has(.as1-direct-side){--as1-side-w:216px}
+ .as1-shell.as1-collapsed:has(.as1-direct-side){--as1-side-w:64px}
+ .as1-collapsed .as1-direct-side .as1-brandbar{flex-direction:column;justify-content:center;gap:6px;padding:10px 0}
  .as1-collapsed .as1-direct-side .as1-brand{flex:none;gap:0}
- .as1-collapsed .as1-direct-side .as1-nav{overflow:auto;padding-inline:9px}
- .as1-collapsed .as1-direct-side .as1-navfoot{padding-inline:9px}
- .as1-collapsed .as1-direct-side .as1-navrow{justify-content:center;gap:0;padding:0}
- .as1-collapsed .as1-direct-side .as1-nav-label{display:none}
- .as1-collapsed .as1-direct-group+.as1-direct-group{margin-top:7px;padding-top:7px;border-top:1px solid var(--as1-hairline)}
+ .as1-collapsed .as1-direct-side .as1-brand span,.as1-collapsed .as1-direct-side .as1-navrow span{display:none}
+ .as1-collapsed .as1-direct-side .as1-nav,.as1-collapsed .as1-direct-side .as1-navfoot{overflow:auto;padding-inline:12px;align-items:center}
+ .as1-collapsed .as1-direct-side .as1-navrow{width:40px;justify-content:center;gap:0;padding:0}
 }
 @container as1-root (width < 720px){
  .as1-main:has(.as1-mobile-tabs){grid-template-rows:auto minmax(0,1fr) auto}
@@ -28,6 +29,6 @@
  .as1-mobile-tabs a{display:flex;min-height:49px;align-items:center;justify-content:center;gap:3px;flex-direction:column;border-radius:8px;font-size:11px;line-height:1.15;color:var(--as1-text-2)}
  .as1-mobile-tabs a.current{color:var(--as1-accent);font-weight:600;background:hsl(var(--primary)/.10)}
  .as1-header .avatar{display:none}
- .as1-direct-side .as1-navrow{height:42px}
+ .as1-direct-side .as1-navrow{height:44px}
 }
 @container as1-root (360px <= width < 720px){.as1-mobile-brand{display:inline;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650;letter-spacing:-.03em;padding:0 3px}}

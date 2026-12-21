@@ -5,11 +5,14 @@ import {useHub} from '@/lib/context';
 import {absolute} from '@/lib/gateway';
 import CodeBlock from '@/components/CodeBlock';
 import GatewayExport from '@/components/GatewayExport';
+import SectionTabs from '@/components/SectionTabs';
+import {toolItems} from '@/components/frame/navigation';
 export const Route=createFileRoute('/mcp')({head:()=>({meta:[{title:'MCP setup · NexusCore'}]}),component:Setup});
 function Setup(){
  const {data,change,localHome}=useHub(),root=data.home||localHome,[entry,setEntry]=useState(root);
  const valid=absolute(entry)&&entry.trim()===entry;
  return <div className="max-w-4xl"><div className="page-head"><h1>MCP setup</h1><Link to="/help" className="quiet">Desktop guide <ArrowRight size={15}/></Link></div>
+ <SectionTabs label="Connect AI views" items={toolItems}/>
  <div className="panel divide-y divide-border [&>div]:p-6">
   <div className="grid gap-4"><h2>1. Install on your laptop</h2>
    <p className="sub">The preview edits settings only. After exporting the project, run the installer in the project folder with Node 22.12+ and Python 3.11–3.13. It installs FastMCP and the Markdown server, reads a temporary checkpoint through the gateway, and prints the installation directory.</p>

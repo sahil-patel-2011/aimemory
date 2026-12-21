@@ -2,7 +2,7 @@
 .as1-section {
  --as1-panel-bg: hsl(var(--background));
  --as1-field-bg: hsl(var(--muted));
- --as1-shell-bg: hsl(var(--secondary));
+ --as1-shell-bg: hsl(var(--card));
 }
 .as1-main {--space: clamp(16px, 3.4cqw, 44px)}
 .as1-page {max-width: 1160px}
@@ -27,9 +27,7 @@
 .as1-section .empty {padding-block: 36px}
 .as1-section .map-field {background: radial-gradient(hsl(var(--muted-foreground)/.16) .7px, transparent .85px) 0 0/20px 20px}
 .as1-section .as1-pop {border-radius: 12px; box-shadow: 0 8px 30px hsl(var(--foreground)/.12)}
-.as1-direct-side .as1-nav-label {font-size: 11px; letter-spacing: 0; text-transform: none}
-.as1-direct-side .as1-navrow.current:before {display: none}
-.as1-direct-side .as1-navrow.current {background: hsl(var(--primary)/.10)}
+
 .as1-section .settings-group {padding: clamp(16px, 2.2cqi, 26px)}
 .as1-section .note-paper {padding: clamp(18px, 4cqi, 46px)}
 .as1-section .note-paper .markdown {max-width: 68ch; line-height: 1.7}

@@ -7,7 +7,9 @@ import ProjectSelect from '@/components/projects/ProjectSelect';
 import RecapForm from '@/components/recall/RecapForm';
 import ScheduleList from '@/components/recall/ScheduleList';
 import MemoryList from '@/components/MemoryList';
-export const Route=createFileRoute('/recollection')({head:()=>({meta:[{title:'Recollection · NexusCore'}]}),validateSearch:s=>({project:typeof s.project==='string'?s.project:undefined}),component:Recollection});
+import SectionTabs from '@/components/SectionTabs';
+import {memoryItems} from '@/components/frame/navigation';
+export const Route=createFileRoute('/recollection')({head:()=>({meta:[{title:'Recaps · NexusCore'}]}),validateSearch:s=>({project:typeof s.project==='string'?s.project:undefined}),component:Recollection});
 function Recollection(){
  const {projects,desktop,data,openFolder}=useHub(),search=Route.useSearch(),navigate=Route.useNavigate();
  const [jobs,onJobs]=useState(null),[issue,error]=useState('');
@@ -15,7 +17,8 @@ function Recollection(){
  const refresh=useCallback(()=>{if(desktop)desktop('jobs').then(result=>{error('');onJobs(result)}).catch(e=>error(e.message))},[desktop]);
  useEffect(()=>{refresh();window.addEventListener('focus',refresh);return ()=>window.removeEventListener('focus',refresh)},[refresh]);
  const initial=jobs?.find(j=>j.key===project?.key);
- return <><div className="page-head"><h1>Recollection</h1><Link to="/models" className="control"><KeyRound size={15}/>Models & API keys</Link></div>
+ return <><div className="page-head"><h1>Recaps</h1><Link to="/models" className="control"><KeyRound size={15}/>Models & keys</Link></div>
+ <SectionTabs label="Memory views" items={memoryItems}/>
  <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-start">
   <section className="panel p-5 grid gap-4"><h2 className="flex items-center gap-2"><CalendarClock size={17} className="text-primary"/>Project recap</h2>
    {projects.length>0&&<label className="label">Project<ProjectSelect value={project?.slug} onChange={v=>navigate({search:{project:v||undefined}})} placeholder="Choose project"/></label>}
