@@ -12,7 +12,7 @@ export default function MemoryMap({notes,full=false,onOpen,project,model,selecte
  const {points,edges}=useMemo(()=>model||graph(projectGraph(notes,project?[project]:projects,data,false)),[model,notes,projects,project,data]);
  const [box,setBox]=useState([620,290]), [view,setView]=useState(()=>bookmark?.view||{z:1,x:0,y:0}), [hover,setOver]=useState(null);
  const area=useRef(null), drag=useRef(null), [w,h]=box;
- const touch=useGraphTouch(setView);
+ useGraphTouch(area,setView);
  const over=selected||(points.includes(hover)?hover:null),sx=selected?.x,sy=selected?.y;
  const lastFocus=useRef(0);
  useEffect(()=>{if(focusRequest!==lastFocus.current&&sx!=null&&sy!=null){lastFocus.current=focusRequest;setView(v=>({...v,x:(.5-sx)*(w-30)*v.z,y:(.5-sy)*(h-32)*v.z}));}},[focusRequest,sx,sy,w,h]);
@@ -45,11 +45,9 @@ export default function MemoryMap({notes,full=false,onOpen,project,model,selecte
     <div className="panel-head relative z-[1] !pb-0 pointer-events-none"><div className="min-w-0"><h2><Network size={17}/>Memory graph</h2><div className="sub mt-1.5 tabular-nums">{noteCount} {noteCount===1?'note':'notes'} · {projectCount} {projectCount===1?'project':'projects'} · {edges.length} links</div>{selected&&<p className="sub truncate text-primary">{selected.title} · {selected.degree} {selected.degree===1?'connection':'connections'}</p>}</div>
     {!full&&<Link className="iconbtn pointer-events-auto self-start -mr-1 -mt-1" {...graphRoute(project)} aria-label="Expand graph"><Maximize2 size={16}/></Link>}</div>
    <div ref={area} className="map-field grow -mt-2"
-    onPointerDownCapture={full?touch.start:undefined} onClickCapture={full?touch.guardClick:undefined}
-    onPointerDown={e=>{if(full&&e.pointerType==='touch')return;drag.current={id:e.pointerId,x:e.clientX-view.x,y:e.clientY-view.y};e.currentTarget.setPointerCapture(e.pointerId)}}
-    onPointerMove={e=>{if(full&&e.pointerType==='touch'){touch.move(e);return}if(drag.current?.id===e.pointerId)setView({...view,x:e.clientX-drag.current.x,y:e.clientY-drag.current.y})}}
-    onPointerUp={full?touch.end:undefined} onPointerCancel={full?touch.end:undefined}
-    onLostPointerCapture={e=>{if(full)touch.end(e);if(drag.current?.id===e.pointerId)drag.current=null}}>
+    onPointerDown={e=>{if(e.pointerType==='touch')return;drag.current={id:e.pointerId,x:e.clientX-view.x,y:e.clientY-view.y};e.currentTarget.setPointerCapture(e.pointerId)}}
+    onPointerMove={e=>{if(drag.current?.id===e.pointerId)setView({...view,x:e.clientX-drag.current.x,y:e.clientY-drag.current.y})}}
+    onLostPointerCapture={e=>{if(drag.current?.id===e.pointerId)drag.current=null}}>
    {!points.length && <p className="absolute inset-0 grid place-content-center empty">Link memories with [[note titles]] to build your graph.</p>}
    <svg width="100%" height="100%" className="absolute inset-0" aria-label="Linked memories">
     {edges.map(([a,b,types],i)=>{const active=a===over||b===over;return <line key={i} x1={x(a)} x2={x(b)} y1={y(a)} y2={y(b)} stroke={active?'hsl(var(--primary))':'hsl(var(--muted-foreground))'} strokeDasharray={types.size===1&&types.has('Project membership')?'3 4':undefined} strokeWidth={active?1.5:.9} opacity={over?(active?.9:.06):.3}/>})}
