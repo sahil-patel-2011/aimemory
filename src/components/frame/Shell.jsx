@@ -7,12 +7,12 @@ import {useHub,noteRoute,attempt} from '@/lib/context';
 
 export default function Shell({children}){
  const {data,change,edit,feed,read,notes,logout}=useHub(), navigate=useNavigate(), path=useLocation({select:l=>l.pathname});
- const [drawer,setDrawer]=useState(false),[phone,mobile]=useState(false),[intro,setIntro]=useState(true);
+ const [drawer,setDrawer]=useState(false),[phone,mobile]=useState(false);
  const root=useRef(),pane=useRef(),trigger=useRef(),rail=!phone&&data.collapsed;
  const toggle=()=>phone?setDrawer(!drawer):change({collapsed:!rail});
  function dismiss(){if(drawer){setDrawer(false);requestAnimationFrame(()=>trigger.current?.focus())}}
  function action(intent,id){root.current.dispatchEvent(new CustomEvent('as1:action',{bubbles:true,detail:{intent,id}}))}
- useEffect(()=>{const ro=new ResizeObserver(([e])=>{mobile(e.contentRect.width<720);if(e.contentRect.width>=720)setDrawer(false)});ro.observe(root.current);const timer=setTimeout(()=>setIntro(false),1050);return ()=>{ro.disconnect();clearTimeout(timer)}},[]);
+ useEffect(()=>{const ro=new ResizeObserver(([e])=>{mobile(e.contentRect.width<720);if(e.contentRect.width>=720)setDrawer(false)});ro.observe(root.current);return ()=>ro.disconnect()},[]);
  useEffect(()=>{pane.current.scrollTop=0;setDrawer(false)},[path]);
  useEffect(()=>{
   function handle({detail:{intent,id}}){
@@ -31,9 +31,7 @@ export default function Shell({children}){
   const node=root.current;node.addEventListener('as1:action',handle);window.addEventListener('keydown',shortcut);
   return ()=>{node.removeEventListener('as1:action',handle);window.removeEventListener('keydown',shortcut)};
  });
- return <section ref={root} className={'as1-section '+(intro?'as1-entering':'')}><div className={`as1-shell ${rail?'as1-collapsed':''} ${drawer?'as1-open':''}`}>
-  <div className="as1-grid" aria-hidden>{['side','top','right','bottom'].map(s=><i key={s} className={'as1-grid-'+s}/>)}</div>
-  {['tl','tr','bl','br'].map(s=><span key={s} aria-hidden className={'as1-mark as1-mark-'+s}/>)}
+ return <section ref={root} className="as1-section"><div className={`as1-shell ${rail?'as1-collapsed':''} ${drawer?'as1-open':''}`}>
   <Sidebar {...{path,rail,toggle,drawer,dismiss,phone,action}}/>
   <div className="as1-main" inert={drawer}><Topbar {...{path,phone,action,rail,trigger}} open={()=>setDrawer(true)}/>
    <main tabIndex={0} ref={pane} className="as1-content"><div className="as1-page">{children}</div></main>

@@ -13,7 +13,7 @@ async function desktop(action,input){
  const payload=await response.json();if(!response.ok)throw Error(payload.error);return payload.result;
 }
 function LocalWorkspace(){
- return <HubProvider localHome={import.meta.env.NEXUS_HOME} desktop={desktop}><Shell><Outlet/></Shell><Toaster theme="dark"/></HubProvider>;
+ return <HubProvider localHome={import.meta.env.NEXUS_HOME} desktop={desktop}><Shell><Outlet/></Shell><Toaster theme="light"/></HubProvider>;
 }
 const root=createRootRoute({component:LocalWorkspace});
 // Match only desktop pages; never import the hosted root document or service modules.

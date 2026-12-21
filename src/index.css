@@ -1,12 +1,24 @@
 @import './components/frame/frame.css';
 @import './components/frame/interaction.css';
 @import './components/frame/navigation.css';
+@import './components/frame/workspace.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
- :root,.dark {
+ :root {
+  color-scheme: light;
+  --background:240 13% 97%;--foreground:240 6% 11%;--card:0 0% 100%;--card-foreground:var(--foreground);
+  --popover:0 0% 100%;--popover-foreground:var(--foreground);--primary:212 100% 40%;--primary-foreground:0 0% 100%;
+  --muted:240 9% 93%;--muted-foreground:240 4% 37%;--secondary:240 12% 95%;--secondary-foreground:var(--foreground);
+  --accent:215 36% 93%;--accent-foreground:var(--foreground);--input:240 7% 82%;--destructive:356 74% 39%;--destructive-foreground:0 0% 100%;
+  --border:240 9% 89%;--ring:212 100% 40%;--radius:.75rem;
+  --chart-1:253 58% 51%;--chart-2:158 71% 31%;--chart-3:26 93% 36%;--chart-4:210 100% 40%;--chart-5:325 63% 40%;
+  --font-body:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-heading:var(--font-body);--font-display:var(--font-body);--font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+ }
+ .dark {
   color-scheme: dark;
   --background:240 7% 6%;--foreground:240 10% 96%;--card:240 6% 9%;--card-foreground:var(--foreground);
   --popover:240 5% 14%;--popover-foreground:var(--foreground);--primary:255 100% 79%;--primary-foreground:255 42% 11%;

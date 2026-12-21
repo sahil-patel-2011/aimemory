@@ -32,7 +32,7 @@ function RootComponent() {
   return (
     <AuthProvider>
       <Workspace />
-      <Toaster theme="dark" />
+      <Toaster theme="light" />
     </AuthProvider>
   );
 }

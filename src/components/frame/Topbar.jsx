@@ -1,5 +1,6 @@
 import { useState,useEffect } from 'react';
-import {ArrowUpRight,Menu,UserRound} from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import {Menu,Plus,UserRound} from 'lucide-react';
 import {useHub} from '@/lib/context';
 import TopMenu from '@/components/frame/TopMenu';
 import SearchBox from '@/components/frame/SearchBox';
@@ -16,9 +17,9 @@ export default function Topbar({phone,open,action,rail,path,trigger}){
  return <><header className={'as1-header '+(take?'take':'')}>
   <button ref={trigger} className="plate mobile" aria-label="Open navigation" onClick={open}><Menu size={19}/></button>
   <SearchBox phone={phone} take={take} setTake={setTake}/>
-  <span className="as1-mobile-brand">NexusCore</span><span className="grow"/><span className="local max-w-40" title="Active local vault"><i className="shrink-0"/><span className="truncate">{busy?'Saving…':name}</span></span>
+  <Link to="/" className="as1-mobile-brand" aria-label="NexusCore overview">NexusCore</Link><span className="grow"/><span className="local max-w-40" title="Active local vault"><i className="shrink-0"/><span className="truncate">{busy?'Saving…':name}</span></span>
   {['help','notes'].map(kind=><Instrument key={kind} kind={kind} count={count} open={menu?.kind===kind} onToggle={e=>toggle(e,kind)}/>)}
   <button className="plate avatar" aria-label="Account" aria-expanded={menu?.kind==='account'} onClick={e=>phone?open():toggle(e,'account')}><UserRound size={17}/></button>
-  <button className={path==='/'?'as1-share overview-header-create':'as1-share'} aria-label="New memory" onClick={()=>action('create')}><span>New memory</span><span><i><ArrowUpRight size={16}/><ArrowUpRight size={16}/></i></span></button>
+  <button className={path==='/'?'as1-share overview-header-create':'as1-share'} aria-label="New memory" onClick={()=>action('create')}><Plus size={16} aria-hidden="true"/><span className="as1-create-label">New memory</span></button>
  </header>{menu&&<TopMenu menu={menu} close={()=>setMenu(null)} action={action}/>}</>;
 }

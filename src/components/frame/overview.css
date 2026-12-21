@@ -1,7 +1,10 @@
-.overview-kicker,.overview-create{display:none}
+.overview-create{display:none}
+.overview-content{display:grid;gap:20px;align-items:start}
+.overview-content>.home-grid{margin-bottom:0}
+.overview-content .overview-activity>section{margin-top:0}
 
 @container as1-root (width < 720px){
- .as1-header .overview-header-create{display:none}
+ .as1-section .as1-header .overview-header-create{display:none}
  .overview-create{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;width:100%;border-radius:9px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-size:14px;font-weight:650}
  .overview-create:hover{background:hsl(var(--primary)/.9)}
  .as1-shell{
@@ -12,7 +15,6 @@
   letter-spacing:0;
  }
  .overview-page .overview-head{display:grid;gap:15px;margin-bottom:18px}
- .overview-page .overview-kicker{display:block;color:hsl(var(--muted-foreground));font-size:10px;font-weight:650;line-height:1.5;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
  .overview-page .overview-title{justify-content:space-between;min-width:0}
  .overview-page h1{font-family:var(--font-display);font-size:clamp(29px,8.2cqi,36px);line-height:1.09;letter-spacing:-.048em;font-weight:670}
  .overview-page .overview-vault{min-width:0;max-width:54%;align-self:end}
@@ -31,7 +33,6 @@
  .overview-page .panel-head h2 svg{width:16px;height:16px;color:hsl(var(--primary)/.85)}
  .overview-page .panel-head .quiet{font-size:12px}
  .overview-page .panel{border-radius:12px}
- .overview-page .map-field{background:radial-gradient(ellipse at 48% 45%,hsl(var(--primary)/.065),transparent 68%),radial-gradient(hsl(var(--muted-foreground)/.13) .75px,transparent 1px) 0 0/19px 19px}
  .overview-page .memory-row{padding-inline:14px;min-height:49px}
  .overview-page .memory-row>a:first-child{gap:8px}
  .overview-page .provider-rows{padding-inline:14px}

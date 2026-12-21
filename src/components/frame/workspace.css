@@ -1,0 +1,51 @@
+/* Shared workspace styling, from the navigation chrome to reading and settings pages. */
+.as1-section {
+ --as1-panel-bg: hsl(var(--background));
+ --as1-field-bg: hsl(var(--muted));
+ --as1-shell-bg: hsl(var(--secondary));
+}
+.as1-main {--space: clamp(16px, 3.4cqw, 44px)}
+.as1-page {max-width: 1160px}
+.as1-header {min-height: 58px; padding-block: 10px; background: hsl(var(--card))}
+.as1-header .plate {background: transparent; border: 0; border-radius: 9px; color: hsl(var(--muted-foreground))}
+.as1-header .plate:hover,.as1-header .plate[aria-expanded=true] {background: hsl(var(--accent)); color: hsl(var(--foreground))}
+.as1-search {border-color: transparent; border-radius: 10px}
+.as1-search:focus-within {border-color: hsl(var(--ring)); background: hsl(var(--card))}
+.as1-header .as1-share {align-items: center; gap: 6px; padding: 0 12px; border-radius: 9px; background: hsl(var(--primary)); font-weight: 600}
+.as1-share:hover {background: hsl(var(--primary)/.90)}
+.as1-share > svg {flex: none}
+.as1-share .as1-create-label {width: auto; padding: 0; background: transparent}
+.as1-section h1 {font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; font-weight: 700; letter-spacing: -.045em}
+.as1-section h2 {font-size: 18px; font-weight: 650}
+.as1-section .page-head {gap: 14px; margin-bottom: 24px}
+.as1-section .panel {border-radius: 16px; box-shadow: 0 1px 2px hsl(var(--foreground)/.035)}
+.as1-section .control {border-radius: 9px; background: hsl(var(--card))}
+.as1-section .control:hover {background: hsl(var(--accent))}
+.as1-section .field {border-radius: 10px; background: hsl(var(--card))}
+.as1-section .label {color: hsl(var(--foreground)); font-weight: 600}
+.as1-section .sub {line-height: 1.5}
+.as1-section .empty {padding-block: 36px}
+.as1-section .map-field {background: radial-gradient(hsl(var(--muted-foreground)/.16) .7px, transparent .85px) 0 0/20px 20px}
+.as1-section .as1-pop {border-radius: 12px; box-shadow: 0 8px 30px hsl(var(--foreground)/.12)}
+.as1-direct-side .as1-nav-label {font-size: 11px; letter-spacing: 0; text-transform: none}
+.as1-direct-side .as1-navrow.current:before {display: none}
+.as1-direct-side .as1-navrow.current {background: hsl(var(--primary)/.10)}
+.as1-section .settings-group {padding: clamp(16px, 2.2cqi, 26px)}
+.as1-section .note-paper {padding: clamp(18px, 4cqi, 46px)}
+.as1-section .note-paper .markdown {max-width: 68ch; line-height: 1.7}
+.as1-section .graph-chip {min-height: 32px; opacity: 1; background: hsl(var(--card))}
+.as1-section .graph-chip[aria-pressed=true] {background: hsl(var(--accent)); border-color: hsl(var(--border))}
+@container as1-root (width >= 720px) {
+ .as1-main {margin: 0; border: 0; border-inline-start: 1px solid var(--as1-hairline)}
+ .as1-content {padding-top: 32px}
+}
+@container as1-root (width < 720px) {
+ .as1-header {gap: 4px}
+ .as1-header .plate {width: 36px; height: 40px}
+ .as1-header .as1-share {width: 36px; height: 36px; justify-content: center; padding-inline: 0}
+ .as1-header .as1-create-label {display: none}
+ .as1-content {padding-top: 22px}
+ .as1-section .page-head {margin-bottom: 18px}
+ .as1-mobile-tabs {gap: 0; background: hsl(var(--card))}
+ .as1-mobile-tabs a.current {background: transparent}
+}
