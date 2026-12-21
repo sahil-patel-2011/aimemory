@@ -10,7 +10,7 @@ export const Route=createFileRoute('/graph')({validateSearch:s=>({project:typeof
 function getOrMake(map,key,create){if(!map.has(key))map.set(key,create());return map.get(key);}
 function Graph(){
  const {projects,notes,data,graphSessions,switchVault}=useHub(),navigate=useNavigate(),search=Route.useSearch();
- const [tools,show]=useState(true),[dialog,setDialog]=useState(''),[waiting,wait]=useState(false);
+ const [dialog,setDialog]=useState(''),[waiting,wait]=useState(false);
  const workspace=data.mode==='disk'?'disk:'+(data.folderKey||'previous-folder'):data.mode;
  const session=getOrMake(graphSessions.current,workspace,()=>({scope:{},views:new Map()}));
  const scope=search.project||search.folder||search.all?search:session.scope;
@@ -31,11 +31,10 @@ function Graph(){
   try{const ok=await run();if(ok)await navigate({to:'/graph',search:{},replace:true,resetScroll:false});return ok;}
   finally{wait(false);}
  }
- return <><div className="page-head"><h1>Graph view</h1><button className="control text-primary" onClick={()=>setDialog('ai')}>Start from AI</button></div>
+ return <><div className="page-head"><h1>Graph view</h1><div className="flex gap-2"><Link className="control" {...(project?projectRoute(project):{to:'/projects'})}>{project?'Open project':'Projects'}</Link><button className="control text-primary" onClick={()=>setDialog('ai')}>Start from AI</button></div></div>
   <div className="grid gap-4 xl:grid-cols-[minmax(0,200px)_minmax(0,1fr)] items-start">
    <GraphWorkspaceNav {...{project,folder,paths,onScope,onVault,waiting}}/>
-   <div className="min-w-0"><div className="flex flex-wrap gap-x-5 gap-y-2 items-center mb-3"><label className="sub flex items-center gap-2"><input type="checkbox" checked={tools} onChange={e=>show(e.target.checked)}/>Show sources</label><Link className="quiet text-primary" {...(project?projectRoute(project):{to:'/projects'})}>{project?'Open project':'Manage projects'}</Link></div>
-   <GraphExplorer key={JSON.stringify([workspace,viewKey])} {...{project,folder,bookmark}} showTools={tools}/></div>
+   <div className="min-w-0"><GraphExplorer key={JSON.stringify([workspace,viewKey])} {...{project,folder,bookmark}}/></div>
   </div>
   {dialog==='ai'&&<GraphAiStarter key={workspace} initial={project} folder={folder} close={()=>setDialog('')} newProject={()=>setDialog('project')} usePersonal={()=>onVault(()=>switchVault('personal'))} onImported={p=>{setDialog('');onScope({project:p.slug});}}/>}
   {dialog==='project'&&<ProjectForm close={()=>setDialog('')} onSaved={p=>{onScope({project:p.slug});setDialog('ai');}}/>}

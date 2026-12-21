@@ -1,6 +1,7 @@
 const centers=[[.48,.47],[.207,.31],[.73,.255],[.816,.68],[.352,.8],[.54,.125]];
 export const wikilinks=body=>[...body.matchAll(/\[\[([^\]|#]+)(?:[^\]]*)\]\]/g)].map(m=>m[1].trim().replace(/\.md$/i,''));
-export function graph(notes,scope){
+import {relax} from './graphLayout.js';
+export function graph(notes,scope,{orphans=true}={}){
  const itemIds=new Map(),paths=new Map(),titles=new Map(),pairs=new Map();
  const all=notes.map((n,i)=>({...n,i,degree:0}));
  for(const p of all){
@@ -30,7 +31,7 @@ export function graph(notes,scope){
  }
  const edges=[...pairs.values()],visible=scope?new Set(scope):null;
  for(const [a,b] of edges){a.degree++;b.degree++;visible?.add(a.id);visible?.add(b.id);}
- const points=visible?all.filter(p=>visible.has(p.id)):all;
+ const points=(visible?all.filter(p=>visible.has(p.id)):all).filter(p=>orphans||p.degree);
  const groups=Array.from({length:6},()=>[]);
  for(const p of points)(groups[p.group]||groups[0]).push(p);
  const populated=groups.filter(g=>g.length);
@@ -47,5 +48,6 @@ export function graph(notes,scope){
    p.r=p.kind==='Project'?10:p.kind?6:p.label?Math.min(9,5.6+p.degree*.18):1.7+Math.min(3,p.degree*.39)+Math.sin(index*4)*.8;
   });
  });
+ relax(points,edges);
  return {points,edges};
 }

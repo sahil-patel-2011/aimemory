@@ -54,6 +54,9 @@
  .tag {display:inline-flex;align-items:center;gap:5px;max-width:100%;font-size:12px;padding:3px 8px;border-radius:6px;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .map-field {background:radial-gradient(ellipse at 48% 44%,hsl(var(--chart-1)/.055),transparent 68%),radial-gradient(hsl(var(--muted-foreground)/.16) .75px,transparent .9px) 0 0/18px 18px;position:relative;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
  .graph-text {fill:hsl(var(--foreground));stroke:hsl(var(--card));stroke-width:4px;paint-order:stroke;stroke-linejoin:round;font-weight:500;pointer-events:none}
+ .graph-chip {display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid hsl(var(--border));font-size:12px;color:hsl(var(--muted-foreground));opacity:.6;transition:color .15s ease,background-color .15s ease,opacity .15s ease}
+ .graph-chip:hover {color:hsl(var(--foreground))}
+ .graph-chip[aria-pressed=true] {opacity:1;color:hsl(var(--foreground));background:hsl(var(--muted));border-color:hsl(var(--input))}
  .empty {@apply text-center text-muted-foreground py-12 px-6 text-sm}
  @container page (width < 790px) {.home-grid{grid-template-columns:minmax(0,1fr)}.home-grid>.panel:last-child{height:320px}.memory-row{grid-template-columns:minmax(0,1fr) 104px 95px 26px}.mem-source{display:none}}
  @container page (width < 540px) {.memory-row{padding:0 15px;grid-template-columns:minmax(0,1fr) 74px 24px;gap:6px;font-size:13px}.mem-tag,.mem-source{display:none}.panel-head{padding-inline:15px}.home-grid{gap:16px;margin-bottom:16px}.page-head{margin-bottom:18px}}
