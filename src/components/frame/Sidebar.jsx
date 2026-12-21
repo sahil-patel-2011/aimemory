@@ -1,6 +1,8 @@
 import {useEffect,useRef} from 'react';
 import {Link} from '@tanstack/react-router';
-import {PanelLeft,X,LogOut,UserRound} from 'lucide-react';
+import {PanelLeft,X,LogOut,UserRound,Plus} from 'lucide-react';
+import SideProjects from '@/components/frame/SideProjects';
+import SideVault from '@/components/frame/SideVault';
 import {useHub} from '@/lib/context';
 import {walk} from '@/hooks/useFlyouts';
 import {atRoute,primary,utilities} from '@/components/frame/navigation';
@@ -21,8 +23,9 @@ export default function Sidebar({path,rail,toggle,drawer,dismiss,phone,action}){
    <button aria-label="Close navigation" className="side-close iconbtn" onClick={dismiss}><X size={20}/></button>
    <button aria-expanded={!rail} aria-label={rail?'Expand sidebar':'Collapse sidebar'} title={rail?'Expand sidebar':'Collapse sidebar'} className="as1-collapse" onClick={toggle}><PanelLeft size={17}/></button>
   </div>
-  <nav className="as1-nav" aria-label="Main navigation">{primary.map(navLink)}</nav>
-  <footer className="as1-navfoot">{utilities.map(navLink)}</footer>
+  <div className="as1-sidecreate"><button className="as1-newbtn" onClick={()=>{dismiss();action('create')}} title={rail?'New memory':undefined} aria-label="New memory"><Plus size={16}/><span>New memory</span></button></div>
+  <nav className="as1-nav" aria-label="Main navigation">{primary.map(navLink)}{!rail&&<SideProjects path={path} dismiss={dismiss}/>}</nav>
+  <footer className="as1-navfoot">{utilities.map(navLink)}{!rail&&<SideVault dismiss={dismiss}/>}</footer>
   {phone&&!desktop&&<div className="flex items-center border-t p-4 gap-3"><button onClick={()=>{dismiss();action('account.profile')}} className="flex flex-1 text-left items-center min-w-0 gap-3"><UserRound size={18}/><span className="truncate">{account.name}<small className="block sub truncate">{account.email}</small></span></button>{logout&&<button className="iconbtn" aria-label="Sign out" onClick={logout}><LogOut size={17}/></button>}</div>}
  </aside>;
 }
