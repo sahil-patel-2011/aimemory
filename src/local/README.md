@@ -14,6 +14,10 @@ The browser sample vault and My vault are local to the same browser and origin, 
 
 The `--design-skill` option adds [Emil Kowalski’s main design engineering skill](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng) and its license to this exported project for Claude Code and Codex. It skips existing skill directories. Review the source first, omit this flag to skip, then restart your agents.
 
+## Account-free desktop and backups
+
+The local launcher requires no NexusCore account and does not sync vaults. Open a dedicated Markdown folder from Settings to keep your working files on disk, outside browser storage. Use **Settings → Vault backups** to download a ZIP and keep a separate copy. If you want an off-device copy, manually upload the ZIP to a private Storage bucket in your own Supabase project. NexusCore never connects to Supabase. To restore, download and extract the ZIP into a new empty folder, then open it as your vault. The ZIP is not encrypted; review it before uploading.
+
 ## Coding agents and vault backups
 
 In a project, open Coding agents & first-time import. Paste the export prompt into the current chat, review the Markdown it returns, and save it as a project memory. NexusCore cannot pull hidden provider history. After registering the vault with MCP, install the memory instructions and skill into your coding repository and restart your agent. Review the changed files, and trust supported lifecycle hooks only after review. Claude Code and Codex hooks remind the agent about project memory around compaction; they never read transcripts or force writes. Agent-created checkpoints depend on approved writes and the agent following the instructions.
